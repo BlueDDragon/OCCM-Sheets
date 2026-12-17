@@ -1,0 +1,14 @@
+/* Reserve the sheet canvas until the first layout is complete. Opacity
+   preserves geometry for column measurement and also covers body portals. */
+html[data-occ-loading] {
+  color-scheme:light dark!important;
+  background:light-dark(#f9f9f9,#181e25)!important;
+  transition:none!important;
+}
+html[data-occ-loading="light"],html[data-occ-loading="occm"][data-color-scheme="light"] {color-scheme:light!important}
+html[data-occ-loading="dark"],html[data-occ-loading="occm"][data-color-scheme="dark"] {color-scheme:dark!important}
+html[data-occ-loading] body {
+  opacity:0!important;
+  pointer-events:none!important;
+  transition:none!important;
+}

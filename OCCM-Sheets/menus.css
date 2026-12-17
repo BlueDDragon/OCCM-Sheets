@@ -1,0 +1,100 @@
+/* OCCM mounts menus in headers, post cells, sidebars and body-level portals.
+   Preserve the host's anchor, focus management and available-height calculation. */
+html.occ-sheet :is(body,#mastodon) :is(._comp_menu__card,.dropdown-menu,.actions-modal,
+  .search__popout,.privacy-dropdown__dropdown,.language-dropdown__dropdown,
+  [role=menu]:not(._comp_menu__card *, .dropdown-menu *, .actions-modal *)) {
+  --menu-number:2.7em;
+  --menu-ink:light-dark(#1f1f1f,#e7edf5);
+  --menu-secondary:var(--occ-secondary);
+  --menu-active:var(--occ-highlight);
+  --occ-font:var(--occ-menu-font);
+  --occ-size:var(--occ-popup-size);
+  --occ-leading:1.42857143;
+  --menu-type:400 var(--occ-size)/var(--occ-leading) var(--occ-menu-font);
+  counter-reset:occ-option;
+  color-scheme:var(--occ-scheme)!important;
+  font:var(--menu-type)!important;text-align:start;
+  &, & :where(button,a,span,div,input,li,label) {
+    -webkit-font-smoothing:auto!important;text-rendering:auto;letter-spacing:.1px!important
+  }
+  background:var(--occ-surface)!important;color:var(--menu-ink)!important;
+  border:var(--occ-line)!important;border-radius:0!important;
+  box-sizing:border-box;backdrop-filter:none!important;box-shadow:0 2px 6px #182c441a!important;
+  padding:0!important;overflow-wrap:anywhere;white-space:normal;
+  &:is(._comp_menu__card,.dropdown-menu) {
+    min-width:min(16em,calc(100vw - 16px));
+    max-width:min(28em,calc(100vw - 16px),var(--_max-card-width,100vw))!important;
+    max-height:min(var(--popover-height-available,100dvh),calc(100dvh - var(--occ-head) - var(--occ-tab-height) - 8px))!important;
+  }
+  & :is(._comp_menu__scrollableInnerCard,.dropdown-menu__container__list,
+    .search__popout__menu,.emoji-mart-scroll,ul) {
+    min-width:0;margin:0!important;padding:0!important;list-style:none;
+    background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important
+  }
+  & :is(._comp_menu__scrollableInnerCard,.dropdown-menu__container) {
+    scrollbar-width:thin;overscroll-behavior:contain;overflow-y:auto;min-height:0
+  }
+  & :is(._comp_menu__itemGroupLabel,.dropdown-menu__container__header,.search__popout__menu__message),
+  &.search__popout h4 {
+    margin:0!important;padding:5px 9px!important;border:0;border-bottom:var(--occ-line);
+    font:var(--menu-type)!important;color:var(--menu-secondary)!important;background:var(--occ-muted)!important
+  }
+  & :is(._comp_menu__itemDivider,.dropdown-menu__separator,hr,[role=separator]) {
+    display:block;height:3px!important;padding:0!important;border:0!important;
+    background:var(--occ-muted)!important;margin:0!important;border-radius:0!important
+  }
+  & :is(._comp_menu__item,.dropdown-menu__item > :is(a,button),.search__popout__menu__item,
+    .language-dropdown__dropdown__results__item,.privacy-dropdown__option,
+    .actions-modal li > :is(a,button),[role=menuitem],[role=menuitemcheckbox],[role=menuitemradio]):not([hidden]) {
+    position:relative;counter-increment:occ-option;
+    display:flex!important;align-items:center;justify-content:flex-start;gap:6px!important;
+    box-sizing:border-box;width:100%!important;max-width:100%;height:auto!important;
+    min-height:max(34px,calc(1.45em + 10px))!important;min-width:0!important;
+    padding:5px 9px 5px calc(var(--menu-number) + 9px)!important;margin:0!important;
+    border:0!important;border-bottom:var(--occ-line)!important;border-radius:0!important;
+    background:transparent!important;box-shadow:none!important;color:var(--menu-ink)!important;
+    font:var(--menu-type)!important;text-align:start!important;text-decoration:none!important;
+    white-space:normal!important;word-break:keep-all;overflow-wrap:anywhere;transition:none!important;
+    &::before {
+      content:counter(occ-option)!important;display:grid!important;place-items:center;
+      position:absolute!important;inset:0 auto 0 0!important;box-sizing:border-box;
+      width:var(--menu-number)!important;height:auto!important;border:0!important;border-right:var(--occ-line)!important;
+      background:none!important;color:var(--menu-secondary)!important;opacity:1!important;
+      font:var(--menu-type)!important;font-variant-numeric:tabular-nums!important;pointer-events:none
+    }
+    & > :is(div,span):not(.sr-only) {font:var(--menu-type)!important;min-width:0;white-space:normal;overflow-wrap:anywhere}
+    & > ._comp_menu__itemIcon,& > svg.icon-menu {display:none!important}
+    & > ._comp_menu__itemTrailingContent {
+      flex:none;margin-inline-start:auto!important;padding-inline-start:6px;align-self:center
+    }
+    & :is(._comp_menu__itemDescription,.dropdown-menu__item-subtitle,
+      .language-dropdown__dropdown__results__item__common-name) {
+      display:block;color:var(--menu-secondary)!important;font:var(--menu-type)!important;
+      margin:2px 0 0!important;text-align:start;white-space:normal;word-break:normal
+    }
+    &:is([aria-checked=true],[aria-current=page],[aria-selected=true],.selected,.active,
+        ._comp_menu__itemActive,.dropdown-menu__item--highlighted) {
+      background:var(--menu-active)!important;color:var(--occ-blue)!important
+    }
+    &[role=menuitemradio][aria-checked=true]:not(:has(._comp_menu__itemTrailingContent))::after,
+    &[role=menuitemcheckbox][aria-checked=true]:not(:has(input,._comp_menu__itemTrailingContent))::after {
+      content:"✓"!important;position:static!important;display:block;margin-inline-start:auto;
+      background:none!important;flex:none;color:var(--occ-blue);font:inherit
+    }
+    &:is(:hover,:focus-visible):not(:disabled,[aria-disabled=true]) {background:var(--occ-highlight)!important}
+    &:focus-visible {outline:2px solid light-dark(#487baa,#a8ceff)!important;outline-offset:-2px}
+    &:is(._comp_menu__itemDestructive,.dropdown-menu__item--dangerous,.dropdown-menu__item--dangerous > *) {
+      color:var(--occ-warning)!important
+    }
+    &:is(:disabled,[aria-disabled=true]) {opacity:.55;cursor:default}
+  }
+  & ._comp_lockup__wrapper {border:0!important;margin:0!important;padding:0!important;width:100%;min-width:0}
+  & ._comp_lockup__main {min-width:0;overflow-wrap:anywhere}
+  & ._comp_lockup__subtitle {color:var(--menu-secondary)!important}
+  & li > .occ-fold[data-kind=avatars] {margin:4px 0 4px calc(var(--menu-number) + 9px)}
+}
+
+/* The compact action sheet renders a plain list inside the menu. */
+html.occ-sheet .actions-modal > ul {
+  margin:0;padding:0;list-style:none;max-height:80dvh;overflow-y:auto;min-width:0
+}

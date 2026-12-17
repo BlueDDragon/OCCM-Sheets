@@ -1,0 +1,225 @@
+/* Match the column bar, including its reserved widths on desktop. */
+@media(min-width:901px) {
+  .occ-sheet #occ-columns {position:relative}
+  .occ-sheet.occ-nav #occ-columns::before,.occ-sheet.occ-side #occ-columns::after {
+    position:absolute;box-sizing:border-box;overflow:hidden;white-space:nowrap;top:-1px;bottom:0;background:inherit;
+    border-top:var(--occ-header-line);border-bottom:var(--occ-header-line);color:var(--occ-header-ink);
+    font:var(--occ-header-font);display:grid;place-items:center
+  }
+  .occ-sheet.occ-nav #occ-columns::before {content:"메뉴";right:100%;width:var(--occ-nav);border-right:var(--occ-header-line)}
+  .occ-sheet.occ-side #occ-columns::after {content:"보조 패널";left:100%;width:var(--occ-aside);border-left:var(--occ-header-line)}
+}
+html.occ-sheet #mastodon :is(._comp_columns_area__navigationWrapper,._comp_columns_area__birdUiSidebar) {
+  --panel-font:var(--occ-type);
+  --panel-link:var(--occ-blue);
+  --panel-height:calc(100dvh - var(--occ-head) - var(--occ-tab-height));
+  height:var(--panel-height)!important;max-height:var(--panel-height)!important;
+  padding:0!important;gap:0!important;box-sizing:border-box;box-shadow:none;
+  font:var(--panel-font);color:var(--occ-ink);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  & :where(a,button,input,textarea,span,h2,h3,bdi,li,div,p):not(.sr-only,.invisible) {
+    font-size:var(--occ-size)!important;line-height:var(--occ-leading)!important;
+  }
+  & :is(a,button,input,textarea):focus-visible {outline:2px solid var(--occ-blue)!important;outline-offset:-2px}
+  & ._feat_navigation_panel_footer_links__root {
+    margin:0;padding:0;gap:0;flex-direction:column;
+    & section {padding:0;margin:0}
+    & h2 {font:var(--panel-font);margin:0;background:var(--occ-muted);padding:var(--occ-cell-pad);border-bottom:var(--occ-line)}
+    & ul {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0;padding:0}
+    & li {padding:0;margin:0;border-bottom:var(--occ-line)}
+    & li:nth-child(odd) {border-right:var(--occ-line)}
+    & li::before,& li::after {content:none}
+    & a {display:block;padding:var(--occ-cell-pad);font:var(--panel-font);color:var(--panel-link);text-decoration:none}
+    & a:hover {background:var(--occ-highlight);text-decoration:underline}
+  }
+}
+html.occ-sheet #mastodon ._comp_columns_area__navigationWrapper {
+  border-right:var(--occ-line);
+  & ._feat_navigation_panel__root {
+    padding:0;gap:0;height:auto;min-height:100%;max-height:none!important;overflow:visible!important;
+    counter-reset:occ-nav-index;
+  }
+  & ._feat_navigation_panel_header__root {
+    position:static;margin:0;padding:0;border-bottom:var(--occ-line);background:transparent;
+    &::after {content:none}
+    & ._feat_navigation_panel_header__logoLockupWrapper {min-height:33px;padding:0 8px;gap:4px;align-items:center}
+    & ._feat_navigation_panel_header__lockupLink {padding:0;min-width:0}
+    & ._feat_navigation_panel_header__lockupLink svg,& ._feat_navigation_panel_header__lockupPoweredBy {display:none}
+    & ._feat_navigation_panel_header__lockupName {font:var(--panel-font);color:var(--occ-ink)}
+    & button {background:transparent;border:0;border-radius:0;box-shadow:none}
+  }
+  & ._feat_navigation_panel__list,& ._feat_navigation_panel__list :is(li,ul) {
+    padding:0;margin:0;gap:0;border:0;list-style:none
+  }
+  & ._feat_navigation_panel_navigation_link__link {
+    counter-increment:occ-nav-index;display:flex;align-items:stretch;
+    width:100%;min-height:var(--occ-row-min);max-width:none;box-sizing:border-box;gap:0;margin:0;padding:0;
+    color:var(--occ-ink);font:var(--panel-font);background:transparent;border:0;border-radius:0;
+    border-bottom:var(--occ-line);text-decoration:none;box-shadow:none;text-align:left;
+    &::before {
+      content:counter(occ-nav-index);display:grid;place-items:center;flex:0 0 var(--occ-gutter);
+      position:static;box-sizing:border-box;height:auto;border-right:var(--occ-line);
+      color:var(--occ-secondary);background:none;font:var(--occ-header-font)
+    }
+    & ._feat_navigation_panel_navigation_link__icon {
+      display:contents;
+      & > svg {display:none}
+    }
+    & ._feat_navigation_panel_navigation_link__label {
+      align-self:center;min-width:0;padding:var(--occ-cell-pad);font:var(--panel-font);color:inherit
+    }
+    &:hover {background:var(--occ-highlight)}
+  }
+  & ._feat_navigation_panel_list_section__root > div {margin:0;padding:0}
+  & ._feat_navigation_panel_list_section__title {
+    width:100%;min-height:var(--occ-row-min);padding:var(--occ-cell-pad);box-sizing:border-box;
+    font:var(--panel-font);color:var(--occ-ink);background:var(--occ-muted);border:0;border-radius:0;border-bottom:var(--occ-line)
+  }
+  & button._feat_navigation_panel_list_section__title[aria-expanded] {
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 4px;
+    & svg {display:none}
+    &::after {content:"[펼치기]";color:var(--occ-blue);position:static;background:none}
+    &[aria-expanded=true]::after {content:"[접기]"}
+  }
+  & button._feat_navigation_panel_navigation_link__link ._feat_navigation_panel_navigation_link__label {
+    &::before {content:"["}
+    &::after {content:"]"}
+  }
+  & ._comp_lockup__sideContent > button._comp_button__iconOnly {
+    width:auto;height:auto;min-width:0;aspect-ratio:auto;gap:0;padding:2px 0;
+    font:inherit;color:var(--occ-blue);white-space:normal;overflow-wrap:anywhere;
+    & svg {display:none}
+    &::before {content:none}
+    &::after {content:"[계정 설정]";position:static;width:auto;height:auto;background:none}
+  }
+  & ._feat_navigation_panel__footer {margin:0;padding:0;gap:0;background:transparent}
+  & ._comp_lockup__wrapper {
+    margin:0;width:100%;min-width:0;box-sizing:border-box;padding:var(--occ-cell-pad);gap:5px;
+    border-block:var(--occ-line);border-radius:0;background:none;
+    & ._comp_lockup__main {min-width:0;flex:1}
+    & ._comp_lockup__title,& ._comp_lockup__subtitle {font:var(--panel-font);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    & button {background:none;border-radius:0;box-shadow:none}
+  }
+  & ._feat_navigation_panel__bottomScrollFade {display:none}
+}
+html.occ-sheet #mastodon ._comp_columns_area__birdUiSidebar {
+  border-left:var(--occ-line);
+  & > * {flex-shrink:0;box-sizing:border-box;min-width:0;width:100%}
+  & .search {margin:0;border-bottom:var(--occ-line)}
+  & ._comp_search__search {
+    font:var(--panel-font);color:var(--occ-ink);background:none;box-shadow:none;border:0;
+    width:100%;height:var(--occ-row-min);box-sizing:border-box;padding:var(--occ-cell-y) var(--occ-cell-x) var(--occ-cell-y) 32px;border-radius:0
+  }
+  & ._compose_components_bird_ui_composer__sidebar {
+    display:block;min-width:0;background:transparent;box-shadow:none;padding:0;margin:0;border:0;border-radius:0;
+    & > form {gap:0;padding:0;margin:0;min-width:0;background:none;border-radius:0}
+    & :is(._feat_compose__toolbar,._feat_compose__footer,._feat_compose__flexGrowWrap) {
+      display:flex;align-items:stretch;flex-wrap:wrap;gap:0;min-width:0;padding:0;margin:0
+    }
+    & :is(._feat_compose__toolbar,._feat_compose__footer) button {
+      background:transparent!important;box-shadow:none;color:var(--panel-link);border:0;border-radius:0;
+      min-width:0;min-height:34px;height:auto;white-space:normal;overflow-wrap:anywhere;aspect-ratio:auto;gap:0;padding:5px 6px;
+      box-sizing:border-box;font:var(--panel-font);border-bottom:var(--occ-line);
+      &:enabled:hover {background:var(--occ-highlight)!important;text-decoration:underline}
+      &:disabled {opacity:.55}
+      & ._comp_button__label {font:inherit;white-space:normal;padding:0}
+      &[data-occ-tool] > svg {display:none}
+      &[data-occ-tool]::before {content:"[" attr(data-occ-tool) "]";position:static;background:none;font:inherit}
+    }
+    & ._feat_compose__toolbar {
+      & > ._feat_compose__flexGrowWrap {flex:1 1 150px}
+      & > ._feat_compose__flexGrowWrap button {width:100%;justify-content:flex-start;padding-left:var(--occ-cell-x);color:var(--occ-ink)}
+      & > button {border-left:var(--occ-line);width:auto;flex:1 0 max(56px,3.3em)}
+    }
+    & ._feat_compose__textareaWrapper {
+      margin:0;padding:0;gap:0;min-width:0;background:none;border:0;border-radius:0;
+      & ._feat_compose__sensitiveWrapper {
+        margin:0;padding:0;gap:0;background:none;border-radius:0;border-bottom:var(--occ-line);
+        & > svg {display:none}
+        &::before {content:"CW";display:grid;place-items:center;align-self:stretch;flex:0 0 var(--occ-gutter);
+          font:var(--panel-font);color:var(--occ-warning);border-right:var(--occ-line)}
+      }
+      & :is(._feat_compose__sensitive,._feat_compose__textarea) {
+        margin:0;padding:var(--occ-cell-pad);min-width:0;box-sizing:border-box;
+        background:none;color:var(--occ-ink);font:var(--panel-font);border:0;box-shadow:none;border-radius:0
+      }
+      & ._comp_autosuggest__mirror {
+        margin:0!important;width:100%!important;box-sizing:border-box;padding:var(--occ-cell-pad)!important;
+        font:var(--panel-font)
+      }
+      & ._feat_compose__textarea {width:100%;border-bottom:var(--occ-line);min-height:140px}
+    }
+    & ._feat_compose__footer {
+      & > button {flex:1 0 max(24%,4.5em);width:auto}
+      & > button + button,& > input + button {border-left:var(--occ-line)}
+      & > ._feat_compose__flexGrowWrap {flex:1 0 100%;border-bottom:var(--occ-line);align-items:center;justify-content:space-between}
+      & ._feat_compose__counter {font:var(--panel-font);padding:4px var(--occ-cell-x);margin:0;font-variant-numeric:tabular-nums}
+      & button[type=submit] {
+        border:0;border-left:var(--occ-line);width:25%;min-width:max(72px,3.3em);
+        &::before {content:"[";position:static;background:none}
+        &::after {content:"]";position:static;background:none}
+      }
+    }
+  }
+  & ._comp_columns_area__birdUiSidebarFooter {margin:0;padding:0}
+}
+@media(max-width:900px) {
+  .occ-sheet.occ-side #mastodon ._comp_columns_area__birdUiSidebar {display:flex!important}
+}
+
+@media(min-width:901px) and (max-width:1450px) {
+  html.occ-sheet.occ-nav.occ-side {
+    --occ-nav:clamp(168px,15vw,218px);
+    --occ-aside:clamp(222px,20vw,290px)
+  }
+  html.occ-sheet.occ-nav.occ-side #mastodon :is(._comp_columns_area__navigationWrapper,._comp_columns_area__birdUiSidebar) {
+    position:sticky!important;inset:var(--occ-head) auto auto!important;width:100%!important;z-index:2
+  }
+}
+@media(max-width:1250px) {
+  .occ-sheet:not(.occ-side) #occ-columns::before,.occ-sheet:not(.occ-nav) #occ-columns::after {display:none!important}
+}
+html.occ-sheet.occ-nav.occ-side #mastodon main article[data-occ-row] {
+  & :is(._comp_status__contentWrapper,._comp_status_content__root,._comp_status_content__text,
+    ._comp_status_content__text p,._comp_status_content__content,._comp_status__actions,[data-status-action]) {
+    min-width:0!important;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere
+  }
+  & ._comp_status_content__text p {white-space:pre-wrap;word-break:normal}
+  & ._comp_status__contentWrapper .occ-fold {white-space:normal;overflow-wrap:anywhere}
+  & [data-status-action] {white-space:normal;overflow-wrap:anywhere;padding-inline:0!important}
+}
+
+/* OCCM hides the search sidebar on DM routes and duplicates its links in nav. */
+html.occ-sheet #mastodon ._comp_columns_area__root:has(main .dm-page) {
+  & > ._comp_columns_area__birdUiSidebar {
+    display:none!important;grid-column:4;flex-direction:column
+  }
+  &:has(> ._comp_columns_area__birdUiSidebar ._feat_navigation_panel_footer_links__root)
+    ._feat_navigation_panel__footer > ._feat_navigation_panel_footer_links__root,
+  &:has(#occ-dm-post) ._feat_navigation_panel__list li:has(> ._feat_navigation_panel__newPostButton) {
+    display:none!important
+  }
+  & #occ-dm-post {
+    background:transparent;color:var(--panel-link);font:var(--panel-font);
+    border:0;border-bottom:var(--occ-line);padding:7px 10px;text-align:left;cursor:pointer;
+    &:hover {background:var(--occ-highlight)}
+  }
+}
+html.occ-sheet.occ-side #mastodon ._comp_columns_area__root:has(main .dm-page) > ._comp_columns_area__birdUiSidebar {
+  display:flex!important
+}
+
+/* The original collapse control retains its keyboard shortcut and accessible name. */
+html.occ-sheet #mastodon ._feat_navigation_panel_header__logoLockupWrapper > button[data-occ-collapse] {
+  background:none;color:var(--panel-link);border:0;border-radius:0;
+  width:auto;min-width:0;max-width:100%;height:auto;min-height:var(--occ-row-min);aspect-ratio:auto;
+  font:var(--panel-font);padding:4px 0;gap:0;white-space:normal;word-break:keep-all;
+  & > svg {display:none}
+  &::before {content:"[";position:static;background:none}
+  &::after {content:"]";position:static;background:none}
+  & > .sr-only {
+    position:static!important;width:auto!important;height:auto!important;clip:auto!important;
+    clip-path:none!important;overflow:visible!important;margin:0!important;padding:0!important;
+    white-space:normal!important
+  }
+  &:hover {background:var(--occ-highlight)}
+}

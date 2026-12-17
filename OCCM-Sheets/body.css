@@ -1,0 +1,87 @@
+/* Post body only. Keep the sheet toolbar, author and reaction columns independent. */
+html.occ-sheet #mastodon main :is(article[data-occ-row],.notification-group) {
+
+  & :where([data-occ-body-button],._comp_status_prepend__badge,
+    ._comp_status_image__imageAltBadge,.media-gallery__alt__label,
+    ._comp_status__mainWrapper .occ-fold,._comp_status_quote__body .occ-fold,
+    ._comp_status__mainWrapper a:not(.media-gallery__item-thumbnail,.status-card,._comp_card__root),
+    ._comp_status_prepend__root a,._comp_status_quote__body a,.occ-source) {
+    background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+    padding:0!important;margin:0!important;gap:0!important;min-height:0!important;
+    color:var(--occ-blue)!important;font:var(--occ-type)!important;
+    text-decoration:none!important;transition:none!important;white-space:normal;overflow-wrap:anywhere;
+    & :is(span,bdi,strong,b,em):not(.invisible,.sr-only,.occ-fold) {
+      background:transparent!important;color:inherit!important;font-weight:400!important;
+      text-decoration:inherit!important
+    }
+    &:is(a,button,[role=button],.poll__link):hover {text-decoration:underline!important}
+    &:focus-visible {outline:2px solid currentColor;outline-offset:2px}
+  }
+  & [data-occ-body-button]:not(.spoiler-button__overlay) {
+    min-width:0!important;max-width:100%;height:auto!important;width:fit-content!important;
+    aspect-ratio:auto!important;align-self:flex-start;cursor:pointer;
+    & > :is(svg,._comp_button__icon) {display:none!important}
+    & > ._comp_button__label {white-space:normal!important;overflow-wrap:anywhere;min-width:0}
+  }
+  & :is([data-occ-body-button=action],._comp_status_prepend__badge,
+    ._comp_status_image__imageAltBadge,.media-gallery__alt__label) {
+    /* Native button labels and badges can have their own horizontal padding. */
+    gap:0!important;justify-content:flex-start!important;letter-spacing:normal!important;
+    & :is(._comp_button__label,span,bdi,strong,b,em):not(.sr-only,.invisible) {
+      padding-inline:0!important;margin-inline:0!important;min-width:0!important;
+      letter-spacing:normal!important;white-space:normal!important;flex:0 1 auto!important
+    }
+    &::before,&::after {
+      padding:0!important;margin:0!important;
+      position:static!important;display:inline!important;inset:auto!important;
+      height:auto!important;width:auto!important;background:none!important;
+      border:0!important;opacity:1!important;font:inherit!important;pointer-events:none
+    }
+    &::before {content:"["}
+    &::after {content:"]"}
+    &[data-occ-icon-text]::before {content:"[" attr(data-occ-icon-text)}
+  }
+  & > ._comp_status_prepend__root:has(> ._comp_status_prepend__replyIcon) > a {
+    color:var(--occ-blue)!important
+  }
+  & ._comp_status_prepend__badge {
+    color:var(--occ-secondary)!important;align-items:baseline!important;
+    & > svg {display:none!important}
+  }
+  /* Prepend wrappers supply their own inset. Bare grid items need it here. */
+  & > ._comp_status_prepend__badge,
+  & > ._comp_status__mainWrapper > ._comp_status_prepend__badge {
+    margin:3px var(--occ-cell-x)!important;max-width:calc(100% - 2 * var(--occ-cell-x))!important
+  }
+  & :is(._comp_status__spoiler,._comp_status_quote__spoiler) {
+    color:var(--occ-warning)!important;background:transparent!important;box-shadow:none!important;
+    border:0!important;border-radius:0!important;padding:3px var(--occ-cell-x)!important;
+    font-weight:400!important;min-width:0;
+    & ._comp_callout_redesign__icon {display:none!important}
+    display:flex;flex-direction:column;align-items:flex-start;gap:3px!important;
+    & :is(._comp_callout_redesign__content,._comp_callout_redesign__actions) {
+      margin:0!important;padding:0!important;min-width:0;max-width:100%;flex:none;
+      align-self:flex-start;justify-content:flex-start
+    }
+    & ._comp_callout_redesign__content {gap:0!important}
+    & ._comp_callout_redesign__content :is(div,span,strong,b,p):not(button *) {
+      color:inherit!important;font-weight:400!important;margin:0!important
+    }
+    & ._comp_callout_redesign__content {color:inherit!important}
+    & ._comp_callout_redesign__textWrapper {display:flex;gap:.35em;overflow-wrap:anywhere}
+    & ._comp_callout_redesign__textWrapper::before,
+    &:not(:has(._comp_callout_redesign__textWrapper))::before {
+      content:"[CW]";color:var(--occ-warning);font-weight:400;white-space:nowrap
+    }
+  }
+  @media(min-width:901px) {
+    /* Reply context, recipient, CW, body and metadata occupy separate grid rows. */
+    & > ._comp_status__mainWrapper > ._comp_status__spoiler {
+      grid-area:4/3!important;box-sizing:border-box;
+    }
+    & > ._comp_status__mainWrapper > ._comp_status__contentWrapper > ._comp_status_content__root {
+      padding-inline:0!important
+    }
+  }
+  & ._comp_status__hashtags {gap:4px 8px!important}
+}

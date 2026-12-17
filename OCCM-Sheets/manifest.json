@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "OCCM Sheets",
+  "description": "자커마스 게시물을 스프레드시트 형태로 표시합니다.",
+  "version": "1.1.0",
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://occm.cc/*"
+      ],
+      "run_at": "document_start",
+      "js": [
+        "media.js",
+        "content.js"
+      ],
+      "css": [
+        "preload.css",
+        "ui-font.css",
+        "style.css",
+        "views.css",
+        "settings.css",
+        "media.css",
+        "sheet.css",
+        "body.css",
+        "panels.css",
+        "menus.css",
+        "dm.css",
+        "publish.css",
+        "profile.css",
+        "sections.css",
+        "modals.css"
+      ]
+    }
+  ]
+}

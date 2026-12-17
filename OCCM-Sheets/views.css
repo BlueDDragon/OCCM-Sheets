@@ -1,0 +1,444 @@
+/* Additional sheets use native controls. All page overrides switch off with the theme. */
+#occ-bar [hidden] {display:none!important}
+/* Use the title grid for the match count, query and action. */
+html:not(.occ-sheet) #occ-find {display:none!important}
+html.occ-sheet #mastodon main ._comp_column_header__root:has(#occ-find) {
+  position:sticky!important;top:var(--occ-head)!important;z-index:3
+}
+.occ-sheet #mastodon main [data-occ-heading=title] > #occ-find {
+  grid-area:1/3/2/-1;display:grid;grid-template-columns:subgrid;gap:0;
+  min-width:0;align-self:stretch;margin:0;padding:0;border:0;background:none;
+  font:var(--occ-type);
+  & > :is(input,button,output) {
+    grid-row:1;position:relative;z-index:2;box-sizing:border-box;align-self:stretch;
+    min-width:0;width:100%;height:auto;margin:0;padding:2px var(--occ-cell-x);
+    border:0;border-radius:0;box-shadow:none;background:var(--occ-surface);font:inherit
+  }
+  & output {
+    grid-column:var(--occ-find-count)/var(--occ-find-input);
+    display:grid;place-items:center;padding-inline:2px;overflow-wrap:anywhere;
+    border-right:var(--occ-line);color:var(--color-text-secondary)
+  }
+  & output:empty {display:none}
+  & input {
+    grid-column:var(--occ-find-input)/var(--occ-find-button);
+    appearance:none;border-right:var(--occ-line);color:var(--occ-ink);text-align:left
+  }
+  & input::placeholder {color:var(--color-text-secondary)}
+  & :is(input,button):focus-visible {outline:2px solid var(--occ-blue);outline-offset:-2px}
+  & button {
+    grid-column:var(--occ-find-button)/-1;padding-inline:2px;cursor:pointer;
+    color:var(--occ-blue);text-align:center;white-space:nowrap
+  }
+  & button::before {content:"["}
+  & button::after {content:"]"}
+  & button:hover {background:var(--occ-highlight)}
+  @media(max-width:900px) {
+    grid-template-columns:minmax(0,1fr) max-content;
+    & input {grid-column:1;border-left:var(--occ-line)}
+    & button {grid-column:2;padding-inline:6px}
+    & output {grid-area:2/1/3/-1;border:0;border-top:var(--occ-line)}
+  }
+}
+@media(max-width:900px) {
+  .occ-sheet #mastodon main [data-occ-heading=title]:has(> #occ-find) {
+    grid-template-columns:34px minmax(0,26%) minmax(0,1fr)!important
+  }
+  .occ-sheet #mastodon main [data-occ-heading=title]:has(> #occ-find) > ._comp_column_header__title {
+    border-right:0
+  }
+}
+.occ-sheet article[data-occ-found] {outline:2px solid #527ca8;outline-offset:-2px}
+
+.occ-sheet[data-occ-view=bookmarks] article[data-occ-row]::before {background:transparent!important;color:var(--occ-blue)}
+.occ-sheet[data-occ-view=favourites] article[data-occ-row]::before {background:transparent!important;color:var(--occ-blue)}
+
+/* Profile summary, fields and native filtering tabs */
+.occ-sheet ._comp_account_header__barWrapper {background:transparent!important;border-bottom:var(--occ-line);padding:10px 18px!important;margin:0!important;gap:14px}
+.occ-sheet ._comp_account_header__displayNameWrapper {margin:0!important;padding:0!important;min-width:0}
+.occ-sheet ._comp_account_header__name {font:var(--occ-strong);color:var(--occ-ink);overflow-wrap:anywhere}
+.occ-sheet ._comp_account_header__numberFields {display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));background:transparent!important;gap:0!important;padding:0!important;margin:0!important;border-bottom:var(--occ-line)}
+.occ-sheet ._comp_number_fields__item {padding:8px!important;border-right:var(--occ-line);font:var(--occ-type);color:var(--occ-ink);min-width:0}
+.occ-sheet ._comp_account_header__bioButtonsWrapper {padding:9px 18px!important;margin:0!important;border-bottom:var(--occ-line)}
+.occ-sheet ._comp_account_bio__bio {font:var(--occ-type);color:var(--occ-ink);overflow-wrap:anywhere}
+.occ-sheet ._comp_account_header__fieldList {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:0;padding:0;margin:0}
+.occ-sheet ._comp_account_header__fieldItem {border-radius:0!important;border:var(--occ-line);background:transparent!important;padding:6px 12px;overflow-wrap:anywhere;min-width:0}
+.occ-sheet.occ-compact :is(._comp_account_bio__bio,._comp_account_header__fieldList) {display:none!important}
+.occ-sheet :is(._comp_tab_list__tab,.account__section-headline) {font:var(--occ-type);color:var(--occ-ink);border-radius:0}
+.occ-sheet ._comp_tab_list__tab.active {background:transparent!important;color:var(--occ-blue)}
+
+/* Search and notification rows */
+.occ-sheet .search-results__section__header {
+  background:transparent!important;border-bottom:var(--occ-line);padding:var(--occ-cell-pad);color:var(--occ-ink);font:var(--occ-strong)}
+.occ-sheet :is(._comp_search__search,.dm-new-chat-modal__search-input) {
+  border:var(--occ-line);border-radius:5px;background:var(--occ-surface);color:var(--occ-ink);font:var(--occ-type)}
+.occ-sheet :is(.notification-group,.dm-chat-room-item,.dm-message-item,._comp_tab_list__tab):hover {background:var(--occ-highlight)!important}
+.occ-sheet .notification-group {display:grid;grid-template-columns:105px minmax(0,1fr) auto;align-items:stretch;gap:0;background:transparent!important;color:var(--occ-ink);padding:0;border-bottom:var(--occ-line)}
+.occ-sheet .notification-group::before {content:attr(data-occ-type);padding:12px 6px;background:transparent!important;border-right:var(--occ-line);text-align:center;font:var(--occ-type)}
+.occ-sheet .notification-group--unread::before {background:transparent!important;color:var(--occ-blue);box-shadow:inset 3px 0 #1a73e8;font-weight:bold}
+.occ-sheet .notification-group__icon {display:none}
+.occ-sheet .notification-group__main {min-width:0;padding:var(--occ-cell-pad);overflow-wrap:anywhere}
+.occ-sheet .notification-group__actions {padding:8px;border-left:var(--occ-line)}
+.occ-sheet .notification-group__embedded-status {border-radius:0;border:var(--occ-line);background:transparent!important}
+
+@media(max-width:900px){
+  .occ-sheet .notification-group {grid-template-columns:70px minmax(0,1fr)}
+  .occ-sheet .notification-group__actions {grid-column:2}
+  .occ-sheet ._comp_account_header__numberFields {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Native sheet headings. Row labels and cell widths follow the post grid. */
+.occ-sheet main ._comp_column_header__root:has([data-occ-heading]) {
+  height:auto!important;min-height:0!important;padding:0!important;border:0!important;
+  box-shadow:none!important;backdrop-filter:none!important
+}
+.occ-sheet main ._comp_column_header__extraStickyContent:has([data-occ-heading]) {border:0!important;padding:0!important}
+.occ-sheet main [data-occ-heading] {
+  position:relative;display:grid!important;grid-template-columns:var(--occ-cols)!important;grid-template-rows:auto!important;
+  grid-template-areas:none!important;align-items:stretch!important;gap:0!important;
+  width:100%!important;box-sizing:border-box;min-height:var(--occ-row-min)!important;height:auto!important;
+  padding:0!important;margin:0!important;border:0!important;border-bottom:var(--occ-line)!important;
+  border-radius:0!important;box-shadow:none!important;background:transparent!important;
+  color:var(--color-text-primary);font:var(--occ-type)
+}
+.occ-sheet main [data-occ-heading]::before {
+  content:attr(data-occ-index)!important;grid-area:1/1;position:static!important;
+  display:grid!important;place-items:center;border-right:var(--occ-line);
+  color:var(--color-text-secondary);font:var(--occ-type);background:none!important
+}
+.occ-sheet main [data-occ-heading=title] > ._comp_column_header__title {
+  grid-area:1/2!important;justify-self:stretch!important;align-self:stretch!important;
+  display:flex!important;align-items:center;min-width:0;width:auto!important;height:auto!important;
+  margin:0!important;padding:var(--occ-cell-pad)!important;box-sizing:border-box;border-right:var(--occ-line);border-radius:0!important;
+  font:var(--occ-strong)!important;text-align:left;white-space:normal;overflow-wrap:anywhere
+}
+@media(min-width:901px) {
+  /* One set of dividers measured from C's left edge for all sheet rows. */
+  .occ-sheet :is(main [data-occ-heading],article[data-occ-row],.notification-group[data-occ-index])::after {
+    content:"";position:absolute;grid-column:4;grid-row:auto;inset:0 auto 0 -1px;z-index:1;
+    width:1px;height:auto;background:var(--occ-grid-color);box-shadow:var(--occ-seams);pointer-events:none
+  }
+  .occ-sheet main [data-occ-heading=title] > ._comp_column_header__rightButtons {
+    grid-area:1/5/2/11!important;display:grid!important;grid-template-columns:subgrid;
+    justify-items:center;align-items:center;gap:0!important;padding:0!important;justify-self:stretch
+  }
+  .occ-sheet main [data-occ-heading=title] > ._comp_column_header__rightButtons > :nth-last-child(1 of :not(._comp_menu__card,[role=menu],[hidden])) {grid-column:6}
+  .occ-sheet main [data-occ-heading=title] > ._comp_column_header__rightButtons > :nth-last-child(2 of :not(._comp_menu__card,[role=menu],[hidden])) {grid-column:5}
+  .occ-sheet main [data-occ-heading=title] > ._comp_column_header__rightButtons > :nth-last-child(3 of :not(._comp_menu__card,[role=menu],[hidden])) {grid-column:4}
+  /* Merge only the home controls. Menu portals must not change either span. */
+  html.occ-sheet #mastodon main [data-occ-heading=title] > ._comp_column_header__rightButtons:has(
+    > ._home_timeline_components_announcements__buttonWrapper:first-child:nth-last-child(2 of :not(._comp_menu__card,[role=menu],[hidden]))
+  ) {
+    & > ._home_timeline_components_announcements__buttonWrapper,
+    & > button[data-occ-label="설정"] {
+      position:relative;z-index:2;align-self:stretch;display:flex;align-items:center;
+      background:var(--occ-surface)!important;box-shadow:inset -1px 0 var(--occ-grid-color)
+    }
+    & > ._home_timeline_components_announcements__buttonWrapper {
+      grid-column:var(--occ-announcement-start,5)/var(--occ-settings-start,6)!important
+    }
+    & > button[data-occ-label="설정"] {
+      grid-column:var(--occ-settings-start,6)/-1!important;
+      &:hover {background:var(--occ-highlight)!important}
+    }
+  }
+  .occ-sheet main [data-occ-heading=filters] > :is(a,button,[role=tab]):nth-child(n+2) {border-right:0!important}
+}
+.occ-sheet main ._feat_account_timeline__filtersWrapper:has([data-occ-heading]) {padding:0!important;border:0!important}
+.occ-sheet main [data-occ-heading=title] > ._comp_column_header__title:hover {background:var(--occ-highlight)!important}
+.occ-sheet main [data-occ-heading=title] > ._comp_column_header__leftButton {
+  grid-area:1/1!important;align-self:center;justify-self:center;padding:0!important;width:auto!important;min-width:0
+}
+.occ-sheet main [data-occ-heading=title]:has(> ._comp_column_header__leftButton:not(:empty))::before {content:""!important}
+.occ-sheet main [data-occ-heading=title] button {height:auto;min-height:calc(var(--occ-row-min) - 1px)}
+.occ-sheet main [data-occ-heading=filters] > :is(a,button,[role=tab]) {
+  display:flex!important;align-items:center;justify-content:flex-start!important;
+  box-sizing:border-box;min-height:calc(var(--occ-row-min) - 1px)!important;height:auto!important;min-width:0;width:auto!important;
+  padding:var(--occ-cell-pad)!important;margin:0!important;white-space:normal;overflow-wrap:anywhere;
+  border:0!important;border-right:var(--occ-line)!important;border-radius:0!important;
+  color:var(--color-text-primary);font:var(--occ-type)!important;
+  background:transparent!important;box-shadow:none!important;text-align:left
+}
+.occ-sheet main [data-occ-heading=filters] > :is(a,button,[role=tab])::after {display:none!important}
+.occ-sheet main :is([data-occ-heading=filters],[data-occ-profile=tabs]) > :is(.active,[aria-current=page],[aria-selected=true],[aria-pressed=true]) {
+  color:var(--occ-blue)!important;font-weight:600!important;box-shadow:inset 0 -2px var(--occ-blue)!important
+}
+.occ-sheet main [data-occ-heading=filters] > :is(a,button,[role=tab]):hover,
+.occ-sheet main [data-occ-heading=title] button:hover {background:var(--occ-highlight)!important}
+.occ-sheet main .search-results__section__header {
+  font:var(--occ-strong);padding:var(--occ-cell-pad);border-bottom:var(--occ-line)
+}
+@media(max-width:900px){
+  .occ-sheet main [data-occ-heading=title] {grid-template-columns:34px minmax(0,1fr) auto!important}
+  .occ-sheet main [data-occ-heading=title]::after {display:none}
+  .occ-sheet main [data-occ-heading=title] > ._comp_column_header__rightButtons {grid-area:1/3!important}
+  .occ-sheet main [data-occ-heading=filters] {grid-template-columns:34px!important;grid-auto-columns:minmax(72px,1fr);grid-auto-flow:column;overflow-x:auto}
+}
+
+/* The count is live OCCM content, separate from the notification filters. */
+.occ-sheet main [data-occ-heading=unread] > :first-child {
+  grid-area:1/2;display:flex;align-items:center;justify-content:flex-start;
+  margin:0!important;padding:var(--occ-cell-pad)!important;box-sizing:border-box;
+  border-right:var(--occ-line);font:var(--occ-type);min-width:0;overflow-wrap:anywhere
+}
+.occ-sheet main [data-occ-heading=unread] > :not(:first-child) {grid-column:3;justify-self:start}
+@media(max-width:900px) {
+  .occ-sheet main [data-occ-heading=unread] {grid-template-columns:34px minmax(105px,auto) 1fr!important}
+}
+@media(min-width:901px) {
+  .occ-sheet .notification-ungrouped:has(> article[data-occ-row]) {
+    margin:0!important;padding:0!important;border:0!important;background:transparent!important
+  }
+  .occ-sheet .notification-ungrouped__header {
+    margin:0!important;padding:var(--occ-cell-pad);padding-left:calc(var(--occ-gutter) + var(--occ-cell-x))!important;font:var(--occ-type)!important;
+    border-bottom:var(--occ-line)
+  }
+  .occ-sheet .notification-group[data-occ-index] {
+    position:relative;display:grid!important;grid-template-columns:var(--occ-cols)!important;
+    grid-template-rows:auto;align-items:stretch;gap:0!important;
+    margin:0!important;padding:0!important;border:0!important;border-bottom:var(--occ-line)!important;
+    min-height:var(--occ-height,44px);font:var(--occ-type)
+  }
+  .occ-sheet .notification-group[data-occ-index]::before {
+    content:attr(data-occ-index);mask:none!important;opacity:1!important;grid-area:1/1/-1/2;position:static!important;display:block!important;
+    margin:0!important;padding:0!important;font:var(--occ-type);color:var(--color-text-secondary);
+    width:auto!important;height:auto!important;border-radius:0!important
+  }
+  .occ-sheet .notification-group > .notification-group__main {
+    /* OCCM's inline-size containment otherwise disables the shared column tracks. */
+    container-type:normal!important;grid-area:1/2/-1/-1;display:grid!important;
+    grid-template-columns:subgrid;grid-template-rows:auto auto;
+    gap:0!important;margin:0!important;padding:0!important;position:relative
+  }
+  .occ-sheet .notification-group > .notification-group__main::before {
+    content:"";grid-area:1/1/-1/2;border-right:var(--occ-line);pointer-events:none
+  }
+  .occ-sheet .notification-group__main > * {grid-column:2;min-width:0;margin:0!important;padding:var(--occ-cell-pad)}
+  .occ-sheet .notification-group__main > .notification-group__main__header,
+  .occ-sheet .notification-group__main__header__label {display:contents!important}
+  .occ-sheet .notification-group__main__header__label-separator {display:none!important}
+  .occ-sheet .notification-group__main__header__wrapper {
+    grid-area:1/1/-1/2;display:flex!important;flex-direction:column;align-items:flex-start!important;
+    justify-content:flex-start!important;padding:var(--occ-cell-pad);gap:2px;min-width:0;box-sizing:border-box;text-align:left
+  }
+  .occ-sheet .notification-group__main__header__wrapper > .occ-fold[data-kind=avatars] {
+    align-self:flex-start;padding:0
+  }
+  .occ-sheet .notification-group__main__header__wrapper::before {
+    content:attr(data-occ-type);font:var(--occ-type);color:var(--color-text-primary)
+  }
+  .occ-sheet .notification-group__main__header__label > span:first-child {
+    grid-area:1/2;min-width:0;white-space:normal;overflow-wrap:anywhere;
+    padding:var(--occ-cell-pad);font:var(--occ-type);color:var(--color-text-primary)
+  }
+  .occ-sheet .notification-group__main__header__label > time {
+    grid-area:1/3/-1/4;min-width:0;white-space:normal;overflow-wrap:anywhere;padding:8px 3px;
+    text-align:center;font:var(--occ-type);color:var(--color-text-secondary)
+  }
+  .occ-sheet .notification-group__actions {grid-area:1/5/-1/-1;border:0;align-self:start;z-index:2}
+  .occ-sheet .notification-group__main > ._comp_card__root:has(> ._comp_status_quote__body) {
+    grid-column:2;border:0!important;background:transparent!important;padding:0 var(--occ-cell-x) var(--occ-cell-y)!important;
+    border-radius:0!important;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;min-height:min-content;height:auto!important
+  }
+  .occ-sheet .notification-group ._comp_status_quote__title {min-width:0;flex-wrap:wrap;height:auto!important;flex:none}
+  .occ-sheet .notification-group ._comp_status_quote__title .occ-fold {align-self:flex-start;white-space:nowrap}
+  .occ-sheet .notification-group ._comp_status_quote__title ._comp_card__titleImage:has(.occ-fold) {width:auto!important;height:auto!important;display:flex;align-items:center;gap:4px}
+  .occ-sheet .notification-group ._comp_status_quote__title ._comp_card__titleImage > a:has(.occ-folded,[data-occ-closed]) {display:none}
+  .occ-sheet .notification-group ._comp_status_quote__body {padding:0;flex:none;height:auto!important;font:var(--occ-type)}
+}
+
+/* Explore and Search share OCCM's form, including clear and suggestions. */
+html.occ-sheet #mastodon main [data-occ-heading=search] {
+  overflow:visible;
+  &::after {
+    content:"검색";position:static;grid-area:1/2;display:flex;align-items:center;
+    width:auto;height:auto;box-shadow:none;background:none;color:var(--occ-ink);
+    padding:var(--occ-cell-pad);border-right:var(--occ-line);font:var(--occ-type)
+  }
+  & > form.search {
+    grid-area:1/3/2/-1;position:relative;display:flex;align-items:stretch;
+    min-width:0;width:auto;max-width:none;padding:0;margin:0;border:0;
+    border-radius:0;background:transparent;box-shadow:none;overflow:visible;
+    & > ._comp_search__searchIcon {display:none}
+    & > input._comp_search__search {
+      box-sizing:border-box;min-width:0;width:100%;height:auto;margin:0;
+      padding:5px calc(4.2em + 12px) 5px 8px;border:0;border-radius:0;box-shadow:none;
+      background:transparent;color:var(--occ-ink);font:var(--occ-type);
+      &:focus {outline:2px solid var(--occ-blue);outline-offset:-2px}
+      &::placeholder {color:var(--color-text-secondary)}
+    }
+    & > ._comp_search__closeButton {
+      position:absolute;inset:0 6px 0 auto;margin-block:auto;transform:none;
+      width:auto;height:auto;min-width:0;aspect-ratio:auto;padding:0 4px;gap:0;
+      background:none;border:0;border-radius:0;color:var(--occ-blue);font:inherit;
+      & svg {display:none}
+      &::before {content:none}
+      &::after {content:"[지우기]";position:static;background:none;width:auto;height:auto}
+      &:hover {background:var(--occ-highlight)}
+    }
+    & > .search__popout {
+      z-index:4;
+      position:absolute;top:100%;inset-inline:0;width:100%!important;max-width:100%!important;
+      box-sizing:border-box;overflow:auto;max-height:50dvh
+    }
+  }
+  @media(max-width:900px) {
+    grid-template-columns:34px minmax(72px,4em) minmax(0,1fr)!important
+  }
+}
+
+/* Search results share the sheet's numbering with native status rows. */
+html.occ-sheet:is([data-occ-view=explore],[data-occ-view=search],[data-occ-view=profile]) #mastodon main {
+  & .search-results__section {border:0}
+  & [data-occ-result] {
+    display:grid;grid-template-columns:var(--occ-cols);gap:0;align-items:stretch;
+    flex:none;width:100%;height:auto;min-height:var(--occ-row-min);box-sizing:border-box;
+    margin:0;padding:0;border:0;border-bottom:var(--occ-line);border-radius:0;
+    text-align:left;background:transparent;color:var(--occ-ink);
+    font:var(--occ-type);overflow-wrap:anywhere;
+    &::before {
+      content:attr(data-occ-index);grid-area:1/1;display:grid;place-items:center;
+      color:var(--color-text-secondary);border-right:var(--occ-line)
+    }
+    & > h3, & :is(.account__info-wrapper,._comp_account_list_item__main) > .occ-fold[data-kind=avatars],
+    & .trends__item__name > a {
+      grid-area:1/2;display:flex;align-items:center;min-width:0;margin:0;padding:var(--occ-cell-pad);
+      border-right:var(--occ-line);box-sizing:border-box;font:inherit
+    }
+    & > h3 {font-weight:600}
+    & > h3 svg {display:none}
+    &:is(.account,._comp_account_list_item__wrapper,.trends__item,.hashtag):hover {background:var(--occ-highlight)}
+    & :is(.account__wrapper,.account__info-wrapper,._comp_account_list_item__main,._comp_account_list_item__button) {display:contents}
+    & :is(.account__info-wrapper,._comp_account_list_item__main) > .occ-fold[data-kind=avatars] {width:100%;white-space:normal;justify-content:flex-start;align-self:stretch;color:var(--occ-blue)}
+    & .account__display-name, &.hashtag > a {
+      grid-area:1/3;min-width:0;display:flex;align-items:center;gap:6px;margin:0;
+      padding:var(--occ-cell-pad);border-right:var(--occ-line);font:inherit;color:inherit;white-space:normal
+    }
+    & .account__contents {min-width:0;flex:1}
+    /* Keep the name wrappable when OCCM truncates it to a single line.
+       Wrap between emoji controls, never inside their brackets. */
+    & :is(.account__contents,.display-name,.display-name__html,._comp_lockup__title,
+          ._comp_lockup__title a,._comp_account_list_item__displayName):has(.occ-fold[data-kind=emoji]) {
+      min-width:0;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere;
+      max-height:none;flex-wrap:wrap
+    }
+    & :is(.account__contents,._comp_lockup__main) .occ-fold[data-kind=emoji] {
+      display:inline-block;white-space:nowrap;vertical-align:baseline;margin:0 3px;
+      font:var(--occ-type);color:var(--occ-blue)
+    }
+    /* The native account link contains both image and name. Keep it intact
+       while placing the expanded image below its toggle in column A. */
+    &.account:has(.account__avatar-wrapper:not([data-occ-closed])) {
+      grid-template-rows:auto auto;
+      &::before, & .account__relationship {grid-row:1/3}
+      & .account__info-wrapper > .occ-fold[data-kind=avatars] {grid-row:1}
+      & .account__display-name {display:contents}
+      & .account__display-name:focus-visible .account__contents {outline:2px solid var(--occ-blue);outline-offset:-2px}
+      & .account__avatar-wrapper {
+        grid-area:2/2;align-self:stretch;box-sizing:border-box;width:auto;height:auto;
+        padding:0 8px 6px;border-right:var(--occ-line)
+      }
+      & .account__avatar {width:min(100%,48px);height:auto;aspect-ratio:1;display:block}
+      & .account__avatar, & .account__avatar img {border-radius:0;object-fit:contain}
+      & .account__avatar img {display:block;width:100%;height:100%}
+      & .account__contents {
+        grid-area:1/3/3/4;padding:var(--occ-cell-pad);align-content:center;border-right:var(--occ-line)
+      }
+      @media(max-width:900px) {
+        grid-template-rows:auto auto auto;
+        &::before, & .account__avatar-wrapper {grid-row-end:4}
+        & .account__relationship {grid-area:3/3}
+      }
+    }
+    /* The followers list separates the handle and statistics into siblings.
+       Keep them in B, spanning both lines with the avatar and actions. */
+    &._comp_account_list_item__wrapper {
+      grid-template-rows:auto auto;
+      &::before, & ._comp_account_list_item__main > .occ-fold[data-kind=avatars] {grid-row:1/3}
+      & ._comp_lockup__main, & > ._comp_number_fields__list {
+        grid-column:3;min-width:0;width:auto;max-width:none;margin:0;padding:var(--occ-cell-pad);
+        border:0;border-right:var(--occ-line);border-radius:0;background:none;
+        box-sizing:border-box;font:inherit;color:inherit
+      }
+      & ._comp_lockup__main {
+        grid-row:1;align-self:stretch;display:flex;flex-direction:column;gap:0;justify-content:center;
+        & :is(h3,a,._comp_lockup__subtitle,._comp_account_list_item__handle,._comp_account_list_item__displayName) {
+          font:inherit;white-space:normal;overflow-wrap:anywhere;margin:0;max-width:100%;color:inherit
+        }
+        & h3 {font-weight:600}
+        & ._comp_lockup__subtitle {color:var(--color-text-secondary)}
+        & ._comp_badge__badge {background:none;border:0;color:var(--color-text-secondary)}
+      }
+      & > ._comp_number_fields__list {
+        grid-row:2;display:flex;gap:0 12px;flex-wrap:wrap;padding-top:0;color:var(--color-text-secondary);
+        & > li {
+          display:flex;flex-direction:row;align-items:center;gap:4px;padding:0!important;
+          border:0;margin:0;font:inherit;color:inherit;white-space:normal
+        }
+        & :is(strong,time) {font:inherit}
+      }
+      & ._comp_account_list_item__main > .account__avatar:not([data-occ-closed]) {
+        grid-area:2/2;align-self:center;margin:4px 8px;position:static!important
+      }
+      &:has(.account__avatar:not([data-occ-closed])) ._comp_account_list_item__main > .occ-fold[data-kind=avatars] {grid-row:1}
+      & ._comp_lockup__sideContent {
+        grid-row:1/3;align-self:stretch;
+        &::before {content:none}
+      }
+      & ._comp_account_list_item__button > :is(button,a) {align-self:center}
+      & ._comp_account_list_item__button > button:disabled:has(._comp_button__label:empty) {visibility:hidden}
+    }
+    & :is(.account__details,.display-name__account,.trends__item__name > strong) {color:var(--color-text-secondary)}
+    /* The statistic consists of text, a strong count and more text. Keep
+       those fragments together instead of creating anonymous grid cells. */
+    & .trends__item__name {
+      grid-area:1/2/2/4;display:flex;align-items:center;gap:4px;min-width:0;
+      white-space:normal;border-right:var(--occ-line);font:inherit
+    }
+    & .trends__item__name > a {
+      display:block;flex:0 0 var(--occ-col-a);align-self:stretch;margin-right:4px;
+      color:var(--occ-blue);white-space:normal;align-content:center
+    }
+    & .trends__item__sparkline {grid-area:1/4;align-self:center;min-width:0;max-width:100%;margin:0}
+    & .trends__item__sparkline svg {max-width:100%}
+    & :is(.account__relationship,._comp_lockup__sideContent) {
+      grid-area:1/4/2/-1;display:flex;align-items:stretch;flex-wrap:wrap;
+      gap:0;margin:0;padding:0;min-width:0;border:0
+    }
+    @media(min-width:901px) {
+      & :is(.account__relationship,._comp_lockup__sideContent) {display:grid;grid-template-columns:subgrid}
+      & .account__relationship > button, & ._comp_account_list_item__button > :is(button,a) {grid-area:1/2/2/-1;justify-self:start;max-width:100%}
+      & :is(.account__relationship,._comp_account_list_item__button) > button._comp_button__iconOnly {grid-area:1/1;justify-self:stretch;border-right:var(--occ-line)}
+    }
+    & > button {grid-area:1/3;border-right:var(--occ-line)!important}
+    /* OCCM renders the current user's edit action as a link. */
+    & > button, & .account__relationship > button, & ._comp_account_list_item__button > :is(button,a) {
+      display:inline-flex;justify-content:flex-start;align-items:center;
+      gap:0;padding:var(--occ-cell-pad);min-width:0;min-height:calc(var(--occ-row-min) - 1px);width:auto;height:auto;margin:0;
+      aspect-ratio:auto;background:transparent;border:0;border-radius:0;box-shadow:none;
+      color:var(--occ-blue);font:inherit;text-decoration:none;white-space:normal;
+      & > svg {display:none}
+      & ._comp_button__label {font:inherit;padding:0;white-space:normal}
+      &::before,&::after {
+        position:static;inset:auto;border:0;background:none;box-shadow:none;
+        width:auto;height:auto;opacity:1;transform:none;pointer-events:none
+      }
+      &::before {content:"["}
+      &::after {content:"]"}
+      &._comp_button__iconOnly::before {content:"[자세히]"}
+      &._comp_button__iconOnly::after {content:none}
+      &:is(:enabled,a):hover {background:var(--occ-highlight)}
+    }
+    @media(max-width:900px) {
+      --occ-col-a:clamp(72px,22vw,125px);grid-template-columns:34px var(--occ-col-a) minmax(0,1fr);
+      &.account::before, & :is(.account__info-wrapper,._comp_account_list_item__main) > .occ-fold[data-kind=avatars] {grid-row:1/-1}
+      &.account {grid-template-rows:auto auto}
+      & :is(.account__relationship,._comp_lockup__sideContent) {grid-area:2/3;border-top:var(--occ-line)}
+      &._comp_account_list_item__wrapper {
+        grid-template-rows:auto auto auto;
+        &::before, & ._comp_account_list_item__main > .occ-fold[data-kind=avatars] {grid-row:1/4}
+        & ._comp_lockup__sideContent {grid-row:3}
+      }
+      & .trends__item__sparkline {display:none}
+    }
+  }
+}

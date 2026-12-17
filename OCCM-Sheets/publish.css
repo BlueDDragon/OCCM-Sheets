@@ -1,0 +1,354 @@
+/* A standalone composer is already the editor. Keep one native form and the
+   normal search and information sidebar on both publish URLs. */
+html.occ-sheet[data-occ-view=publish] #mastodon {
+  --post-height:calc(100dvh - var(--occ-head) - var(--occ-tab-height));
+  --post-type:var(--occ-type);
+  /* An autofocus on the first poll option scrolls the whole page when the
+     site's 100dvh minimum is added to both fixed sheet bars. */
+  &:has(main .scrollable > form._feat_compose__root) {
+    &, & > div:has(> .ui), & .ui, & ._comp_columns_area__root {
+      box-sizing:border-box;min-height:0!important;height:var(--post-height)!important;padding-bottom:0
+    }
+    & :is(._comp_columns_area__navigationWrapper,._comp_columns_area__birdUiSidebar) {
+      --panel-height:var(--post-height)
+    }
+  }
+  & ._feat_navigation_panel__list li:has(> ._feat_navigation_panel__newPostButton),
+  & ._comp_columns_area__root:has(> ._comp_columns_area__birdUiSidebar ._feat_navigation_panel_footer_links__root)
+    ._feat_navigation_panel__footer > ._feat_navigation_panel_footer_links__root {display:none!important}
+  & :is(main,main > ._comp_column__root):has(.scrollable > form._feat_compose__root) {
+    height:var(--post-height)!important;min-height:0;max-height:var(--post-height);
+    box-sizing:border-box;display:flex;flex-direction:column
+  }
+  & main ._comp_column__root:has(.scrollable > form._feat_compose__root) > header {flex:none}
+  & main .scrollable:has(> form._feat_compose__root) {
+    display:flex;flex-direction:column;flex:1 1 0;min-height:0;overflow:auto;
+    padding:0;overscroll-behavior:contain
+  }
+  & main .scrollable > form._feat_compose__root {
+    container-type:inline-size;display:flex;flex-direction:column;flex:1 0 0;
+    gap:0;padding:0;margin:0;border:0;box-shadow:none;border-radius:0;
+    font:var(--post-type);color:var(--occ-ink);background:transparent;overflow:visible;
+    & > * {min-width:0;flex-shrink:0}
+    & :is(._feat_compose__toolbar,._feat_compose__sensitiveWrapper,._feat_compose__textareaWrapper,._feat_compose__footer) {
+      display:grid;grid-template-columns:var(--occ-cols);align-items:stretch;
+      margin:0;padding:0;gap:0;border:0;border-bottom:var(--occ-line);border-radius:0;
+      box-sizing:border-box;background:transparent;outline:none;min-width:0;
+      &::before,&::after {
+        position:static;box-sizing:border-box;display:flex;align-items:center;
+        margin:0;height:auto;opacity:1;background:none;pointer-events:none;
+        grid-area:1/1;justify-content:center;color:var(--color-text-secondary);
+        border-right:var(--occ-line);padding:5px 1px;font:var(--post-type)
+      }
+      &::after {grid-area:1/2;justify-content:flex-start;padding:var(--occ-cell-pad);color:var(--occ-ink);overflow-wrap:anywhere}
+    }
+    & :is(._feat_compose__toolbar,._feat_compose__footer) {
+      & button {
+        width:auto;height:auto;min-width:0;min-height:34px;margin:0;gap:0;padding:5px 6px;
+        aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;
+        color:var(--occ-blue);font:var(--post-type);background:transparent;
+        white-space:normal;overflow-wrap:anywhere;
+        &:enabled:hover {background:var(--occ-highlight)}
+        &:focus-visible {outline:2px solid var(--occ-blue);outline-offset:-2px}
+        &:disabled {opacity:.5}
+        & ._comp_button__label {font:inherit;padding:0;white-space:normal}
+        &[data-occ-tool] > svg {display:none}
+        &[data-occ-tool]::before {content:"[" attr(data-occ-tool) "]";position:static;background:none}
+      }
+      & > ._feat_compose__flexGrowWrap {display:flex;gap:0;min-width:0;align-items:stretch}
+    }
+    & ._feat_compose__toolbar {
+      &::before {content:"2"}
+      &::after {content:"공개 범위"}
+      & > ._feat_compose__flexGrowWrap {grid-area:1/3/2/9;border-right:var(--occ-line)}
+      & > ._feat_compose__flexGrowWrap > button {padding-left:8px;color:inherit;justify-content:flex-start;gap:6px}
+      & > button {grid-row:1}
+      & > button:first-of-type {grid-column:9;border-right:var(--occ-line)}
+      & > button:last-of-type {grid-column:10/-1}
+    }
+    & ._feat_compose__textareaWrapper {
+      grid-template-rows:auto minmax(0,1fr);flex:1 0 0;
+      min-height:clamp(128px,28dvh,calc(8em + 42px));overflow:visible;position:relative;
+      &::before {content:"4";grid-row:2;align-items:flex-start}
+      &::after {content:"본문";grid-row:2;align-items:flex-start}
+      & ._feat_compose__sensitiveWrapper {
+        grid-area:1/1/2/-1;grid-template-columns:subgrid;
+        &::before {content:"3"}
+        &::after {content:"CW"}
+        & > svg {display:none}
+      }
+      & :is(input._feat_compose__sensitive,textarea._feat_compose__textarea,._feat_compose__textareaMirror) {
+        box-sizing:border-box;min-width:0;padding:var(--occ-cell-pad);margin:0;width:100%;
+        font:var(--post-type);border:0;background:transparent;color:var(--occ-ink);
+        border-radius:0;outline:none;letter-spacing:normal;
+        &:focus {outline:2px solid var(--occ-blue);outline-offset:-2px}
+      }
+      & ._feat_compose__sensitive {grid-area:1/3/2/-1}
+      & :is(._feat_compose__textarea,._feat_compose__textareaMirror) {
+        grid-area:2/3/3/-1;min-height:0;resize:none;overflow-wrap:anywhere
+      }
+      /* OCCM writes a per-keystroke inline height !important. Clamp it to the cell. */
+      & ._feat_compose__textarea {height:100%;min-height:100%;max-height:100%;overflow:auto}
+      & ._hooks_usescrollsensor__sensor {position:absolute;bottom:0}
+    }
+    & ._feat_compose__footer {
+      &::before {content:"5"}
+      &::after {content:"도구"}
+      & > button {grid-row:1;border-right:var(--occ-line)}
+      & > button:nth-of-type(1) {grid-column:3;justify-content:flex-start;padding-left:8px}
+      & > button:nth-of-type(2) {grid-column:4}
+      & > button:nth-of-type(3) {grid-column:5}
+      & > button:nth-of-type(4) {grid-column:6}
+      & > ._feat_compose__flexGrowWrap {grid-area:1/7/2/-1;justify-content:flex-end;flex-wrap:wrap}
+      & ._feat_compose__counter {font:var(--post-type);margin:0;padding:4px 8px;overflow-wrap:anywhere}
+      & button[type=submit] {
+        border-left:var(--occ-line);padding:5px 10px;
+        &::before {content:"[";position:static;background:none}
+        &::after {content:"]";position:static;background:none}
+      }
+    }
+    @container (width >= 901px) {
+      & ._feat_compose__footer > ._feat_compose__flexGrowWrap {
+        display:grid;grid-template-columns:subgrid;
+        & ._feat_compose__counter {grid-column:1/4;justify-content:flex-end;border-right:var(--occ-line)}
+        & button[type=submit] {grid-column:4/-1;border-left:0;padding-inline:2px}
+      }
+    }
+    @container (width < 901px) {
+      & :is(._feat_compose__toolbar,._feat_compose__textareaWrapper,._feat_compose__footer) {
+        grid-template-columns:34px minmax(62px,3.75em) repeat(4,minmax(0,1fr))
+      }
+      & ._feat_compose__toolbar {
+        & > ._feat_compose__flexGrowWrap {grid-area:1/3/2/5}
+        & > button:first-of-type {grid-column:5}
+        & > button:last-of-type {grid-column:6}
+      }
+      & ._feat_compose__footer {
+        & > button:nth-of-type(1) {justify-content:center;padding:4px}
+        & > ._feat_compose__flexGrowWrap {grid-area:2/1/3/-1;border-top:var(--occ-line)}
+      }
+    }
+    /* Pair actions at large type sizes instead of splitting bracketed labels. */
+    @container (width < 26em) {
+      & :is(._feat_compose__toolbar,._feat_compose__footer) {
+        &::before,&::after {grid-row:1/3}
+        &::after {word-break:keep-all}
+        & > button {padding-inline:1px}
+      }
+      & ._feat_compose__toolbar {
+        & > ._feat_compose__flexGrowWrap {grid-area:1/3/2/-1;border-bottom:var(--occ-line);border-right:0}
+        & > button:first-of-type {grid-area:2/3/3/5;border-left:0}
+        & > button:last-of-type {grid-area:2/5/3/7}
+      }
+      & ._feat_compose__footer {
+        & > button:nth-of-type(1) {grid-area:1/3/2/5}
+        & > button:nth-of-type(2) {grid-area:1/5/2/7}
+        & > button:nth-of-type(3) {grid-area:2/3/3/5}
+        & > button:nth-of-type(4) {grid-area:2/5/3/7}
+        & > button:nth-of-type(-n+2) {border-bottom:var(--occ-line)}
+        & > ._feat_compose__flexGrowWrap {grid-area:3/1/4/-1}
+      }
+    }
+  }
+}
+html.occ-sheet.occ-side[data-occ-view=publish] #mastodon ._comp_columns_area__birdUiSidebar {display:flex!important}
+
+/* The back control takes A1, leaving the number gutter intact. */
+html.occ-sheet[data-occ-view=publish] #mastodon main ._comp_column__root:has(.scrollable > form._feat_compose__root) {
+  & > header {container-type:inline-size}
+  & [data-occ-heading=title] {
+    &::before {content:attr(data-occ-index)!important}
+    & > ._comp_column_header__leftButton {
+      grid-area:1/2!important;align-self:stretch;border-right:var(--occ-line);box-sizing:border-box
+    }
+    & > ._comp_column_header__title {grid-area:1/3!important;border-right:0!important}
+    @container (width < 901px) {
+      grid-template-columns:34px minmax(62px,calc(3.75 * var(--occ-size))) minmax(0,1fr)!important;
+      &::after {content:none!important}
+    }
+  }
+
+  /* OCCM inserts attachments beside the textarea, not after its wrapper. */
+  & ._feat_compose__textareaWrapper:has(> ._feat_compose__attachments) {
+    flex:1 0 auto;grid-template-rows:auto minmax(96px,1fr) auto;
+    /* Don't let the auto-growing inline height push the poll below the form. */
+    & > textarea._feat_compose__textarea {position:absolute;inset:0}
+    & > ._feat_compose__attachments {
+      grid-area:3/1/4/-1;display:grid;grid-template-columns:subgrid;gap:0;
+      min-width:0;margin:0;padding:0;border-top:var(--occ-line);
+      &::before,&::after {
+        display:flex;grid-area:1/1;justify-content:center;
+        color:var(--color-text-secondary);padding:6px 1px;border-right:var(--occ-line);content:"5"
+      }
+      &::after {grid-area:1/2;justify-content:flex-start;content:"첨부";color:var(--occ-ink);padding:var(--occ-cell-pad)}
+      &:has(> ._compose_components_attachments__poll)::after {content:"설문"}
+      & > * {grid-column:3/-1;min-width:0}
+    }
+  }
+  & form._feat_compose__root:has(._feat_compose__attachments) ._feat_compose__footer::before {content:"6"}
+}
+
+/* Shared poll rows, including the narrower sidebar composer. */
+html.occ-sheet #mastodon :is(._compose_components_bird_ui_composer__sidebar,
+  html[data-occ-view=publish] main .scrollable) ._feat_compose__attachments:has(> ._compose_components_attachments__poll) {
+  padding:0;margin:0;gap:0;min-width:0;
+  & ._compose_components_attachments__poll {
+    --poll-font:var(--occ-type);
+    font:var(--poll-font);color:var(--occ-ink);background:transparent;border:0;
+    box-sizing:border-box;min-width:0;gap:0;padding:0;margin:0;border-radius:0;
+    display:flex;flex-direction:column;
+    & > ol {display:flex;flex-direction:column;counter-reset:option;list-style:none;gap:0;margin:0;padding:0}
+    & ._compose_components_attachments__pollOption {
+      display:grid;grid-template-columns:var(--occ-gutter) minmax(0,1fr);align-items:stretch;
+      counter-increment:option;gap:0;min-width:0;padding:0;margin:0;border-bottom:var(--occ-line);
+      &::before {
+        display:grid;place-items:center;content:counter(option,upper-alpha);
+        font:var(--poll-font);color:var(--color-text-secondary);
+        height:auto;width:auto;border-radius:0;background:transparent;border-right:var(--occ-line)
+      }
+      & input {
+        font:var(--poll-font);min-width:0;width:100%;height:auto;min-height:34px;
+        box-sizing:border-box;padding:var(--occ-cell-pad);border:0;border-radius:0;box-shadow:none;
+        color:var(--occ-ink);background:transparent;letter-spacing:normal
+      }
+    }
+    & :is(input[type=text],select,button):focus-visible {outline:2px solid var(--occ-blue)!important;outline-offset:-2px}
+    & :is(._compose_components_attachments__pollAddNew,._compose_components_attachments__pollMultipleToggle,
+      ._compose_components_attachments__pollControls) {
+      display:flex;align-items:center;flex-wrap:wrap;min-width:0;align-self:stretch;
+      min-height:34px;gap:0;margin:0;padding:0;box-sizing:border-box;font:var(--poll-font)
+    }
+    & :is(._compose_components_attachments__pollAddNew,._compose_components_attachments__pollMultipleToggle) {
+      border-bottom:var(--occ-line)
+    }
+    & ._compose_components_attachments__pollMultipleToggle {
+      padding:var(--occ-cell-pad);gap:8px;flex-direction:row;flex-wrap:nowrap;
+      & label {font:var(--poll-font);letter-spacing:normal;color:var(--occ-ink);overflow-wrap:anywhere}
+      & ._comp_form_fields_form_field_wrapper__inputWrapper {flex:none}
+    }
+    & ._compose_components_attachments__pollControls {
+      justify-content:space-between;align-items:stretch;
+      & > span {padding:0 8px;display:flex;align-items:center;flex-wrap:wrap;min-width:0}
+      & select {cursor:pointer;text-align:start;appearance:auto;padding:4px;min-height:var(--occ-row-min)}
+    }
+    & :is(button,select) {
+      border:0;border-radius:0;box-shadow:none;background:transparent;color:var(--occ-blue);
+      font:var(--poll-font);gap:0;min-width:0;height:auto;width:auto;
+      &:enabled:hover {background:var(--occ-highlight)}
+    }
+    & button {
+      min-height:34px;padding:var(--occ-cell-pad);white-space:normal;overflow-wrap:anywhere;
+      & svg {display:none}
+      & ._comp_button__label {font:inherit;white-space:normal;padding:0}
+      &::before {content:"[";position:static;background:none}
+      &::after {content:"]";position:static;background:none}
+      &._comp_button__destructive {color:var(--occ-warning)}
+    }
+  }
+}
+html.occ-sheet #mastodon ._compose_components_bird_ui_composer__sidebar ._feat_compose__attachments:has(> ._compose_components_attachments__poll) {
+  border-bottom:var(--occ-line);flex:none
+}
+
+/* Native attachment actions normally overlay the preview. Give each file a
+   wrapping control row, with its expanded preview below the controls. */
+html.occ-sheet #mastodon form._feat_compose__root {
+  --attachment-type:var(--occ-type);
+  & ._feat_compose__attachments:has(> :is(._compose_components_attachments__mediaRoot,._compose_components_attachments__audioWrapper)) {
+    margin:0;padding:0;gap:0;min-width:0
+  }
+  & ._compose_components_attachments__mediaRoot {
+    display:flex;flex-direction:column;gap:0;
+    /* OCCM forces a dark color scheme on media even in a light sheet. */
+    & ._comp_status_image__image, & ._comp_status_image__image button {
+      color-scheme:var(--occ-scheme)!important
+    }
+    & ._comp_status_image__image {
+      display:flex;flex-wrap:wrap;align-items:stretch;gap:0;
+      & + ._comp_status_image__image {border-top:var(--occ-line)}
+      & > :is(img,video,picture) {
+        order:1;position:static;flex:0 0 100%;width:100%;height:auto;max-height:280px;
+        object-fit:contain;border-radius:0
+      }
+    }
+    & ._compose_components_attachments__mediaMenuButtons {display:contents;position:static}
+    /* OCCM puts the two shared actions before Remove in one image menu.
+       Flatten only that row so the native buttons can lead the whole list. */
+    &._comp_status_image__mediaGrid:has(._compose_components_attachments__mediaMenuButtons > button:nth-of-type(3)) {
+      flex-flow:row wrap;align-items:stretch;
+      & > * {flex:0 0 100%;min-width:0;box-sizing:border-box}
+      & > ._comp_status_image__image:has(._compose_components_attachments__mediaMenuButtons > button:nth-of-type(3)) {
+        display:contents;
+        & ._compose_components_attachments__mediaMenuButtons > button:nth-of-type(-n+2) {order:-1}
+        &::before {content:"";flex:0 0 100%;border-top:var(--occ-line)}
+        /* The expanded preview has order 1. Keep later rows below it. */
+        & ~ * {order:2}
+      }
+      & > ._comp_status_image__image:first-child {border-top:var(--occ-line)}
+    }
+    & ._compose_components_attachments__mediaSpoilerShowButton {
+      position:relative;inset:auto;min-height:34px;padding:4px var(--occ-cell-x);flex-wrap:wrap;
+      display:flex;align-items:center;justify-content:flex-start;gap:4px;text-align:left;
+      font:var(--attachment-type);color:var(--color-text-secondary);background:none;border-radius:0;
+      border:0;border-top:var(--occ-line);
+      & > button {border:0}
+    }
+  }
+  & :is(._compose_components_attachments__mediaRoot,._compose_components_attachments__mediaRoot ._comp_status_image__image,
+        ._compose_components_attachments__audioWrapper) {
+    aspect-ratio:auto;min-width:0;max-width:100%;width:100%;height:auto;
+    box-sizing:border-box;border-radius:0;background:transparent;flex:none
+  }
+  & ._compose_components_attachments__audioWrapper {
+    display:flex;align-items:center;flex-wrap:wrap;gap:0;
+    & audio {max-width:100%}
+  }
+  & :is(._compose_components_attachments__mediaRoot,._compose_components_attachments__audioWrapper) {
+    & button {
+      position:relative;inset:auto;display:inline-flex;justify-content:center;align-items:center;
+      width:auto;max-width:100%;height:auto;min-width:0;min-height:34px;
+      margin:0;gap:0;aspect-ratio:auto;padding:var(--occ-cell-pad);box-sizing:border-box;
+      background:transparent;color:var(--occ-blue);box-shadow:none;
+      border:0;border-right:var(--occ-line);border-radius:0;
+      font:var(--attachment-type);white-space:normal;overflow-wrap:anywhere;
+      &:enabled:hover {background:var(--occ-highlight)}
+      &:focus-visible {outline:2px solid var(--occ-blue);outline-offset:-2px}
+      & > svg {display:none}
+      & > ._comp_button__label {display:block;white-space:normal;font:inherit;padding:0}
+      /* Use the site's translated name, including its blur/unblur state. */
+      & > .sr-only {
+        position:static!important;clip:auto!important;clip-path:none!important;
+        width:auto!important;height:auto!important;overflow:visible!important;
+        margin:0!important;padding:0!important;white-space:normal!important;font:inherit
+      }
+      &::before,&::after {
+        position:static;inset:auto;width:auto;height:auto;background:none;border:0;box-shadow:none;padding:0;margin:0;
+        font:inherit;opacity:1;transform:none;pointer-events:none
+      }
+      &:not(.occ-fold)::before {content:"["}
+      &:not(.occ-fold)::after {content:"]"}
+    }
+  }
+  /* Keep the warning in the document and leave errors and interactive
+     notices untouched. */
+  &:has(._compose_components_attachments__mediaRoot,._compose_components_attachments__audioWrapper)
+    > ._feat_compose__calloutWrapper > ._comp_callout_redesign__rootLarge:not(:has(button,a)) {
+    color:var(--color-text-secondary);font:var(--attachment-type);
+    background:none;border:0;box-shadow:none;border-radius:0;padding:var(--occ-cell-pad);
+    text-align:left;justify-content:flex-start;margin:0;min-width:0;
+    & ._comp_callout_redesign__content {gap:0;margin:0;padding:0;justify-content:flex-start;min-width:0}
+    & ._comp_callout_redesign__content > svg {display:none}
+    & ._comp_callout_redesign__textWrapper {font:inherit;color:inherit;text-align:left;overflow-wrap:anywhere}
+  }
+}
+html.occ-sheet[data-occ-view=publish] #mastodon main form._feat_compose__root:has(._compose_components_attachments__mediaRoot,._compose_components_attachments__audioWrapper)
+  > ._feat_compose__calloutWrapper {
+  display:grid;grid-template-columns:var(--occ-cols);border-bottom:var(--occ-line);
+  margin:0;padding:0;gap:0;background:none;
+  &::before,&::after {content:"";grid-area:1/1;border-right:var(--occ-line)}
+  &::after {grid-column:2}
+  & > * {grid-column:3/-1}
+  @container (width < 901px) {
+    grid-template-columns:34px minmax(62px,calc(3.75 * var(--occ-size))) minmax(0,1fr)
+  }
+}

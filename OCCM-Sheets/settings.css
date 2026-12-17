@@ -1,0 +1,130 @@
+#occ-bar #occ-prefs {background:var(--occ-toolbar);color:var(--occ-blue)}
+#occ-bar #occ-prefs:hover {background:light-dark(#dce7f6,#303b49)}
+#occ-columns span {position:relative;user-select:none}
+.occ-grip {position:absolute;inset:0 0 0 auto;width:8px;cursor:col-resize;touch-action:none}
+.occ-grip:hover,.occ-grip:active {box-shadow:inset -3px 0 #1a73e8}
+#occ-settings {padding:0;width:min(512px,94vw);max-width:none;max-height:none;margin:auto}
+#occ-settings * {box-sizing:border-box}
+#occ-settings form {display:flex;flex-direction:column;max-height:min(92dvh,820px);margin:0}
+#occ-settings header,#occ-settings footer {display:flex;align-items:center;gap:8px;flex:none}
+#occ-settings header {justify-content:space-between}
+#occ-settings h2 {margin:0}
+#occ-settings h3 {font:500 1.08em/1.5 var(--occ-font),sans-serif;margin:0 0 16px;color:inherit}
+#occ-settings small {display:block;color:var(--dlg-secondary);font-size:max(12px,.88em);line-height:1.5}
+#occ-settings .occ-content {overflow:auto;padding:0 var(--dlg-pad);overscroll-behavior:contain}
+#occ-settings section {padding:0 0 var(--dlg-gap)}
+#occ-settings :is(.occ-pair,.occ-widths) {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:18px 14px}
+#occ-settings .occ-widths {grid-template-columns:repeat(auto-fit,minmax(min(100%,9em),1fr));margin-bottom:8px}
+#occ-settings label {position:relative;min-width:0;color:inherit}
+#occ-settings label>span {position:absolute;inset-inline-start:9px;top:0;transform:translateY(-50%);
+  padding-inline:4px;background:var(--dlg-bg);font-size:max(12px,.86em);color:var(--dlg-secondary);line-height:1.25}
+#occ-settings label:focus-within>span {color:var(--dlg-blue)}
+#occ-settings .occ-fold-options {gap:12px}
+#occ-settings .occ-check {display:flex;align-items:center;gap:8px}
+#occ-settings :is(select,input:not([type=checkbox])) {width:100%;padding:10px 12px 6px}
+#occ-settings input[type=checkbox] {width:17px;height:17px;margin:0}
+#occ-settings #occ-all {margin:16px 0 8px}
+#occ-settings #occ-cancel {border-color:transparent}
+#occ-settings [role=alert] {flex:1;color:var(--dlg-danger);font-size:.9em}
+#occ-settings [role=alert]:not(:empty) {order:-1;flex-basis:100%}
+#occ-settings #occ-reset {margin-inline-end:auto}
+#occ-settings #occ-about {display:flex;flex:0 0 100%;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:4px 12px;padding-top:8px}
+#occ-settings #occ-about a {color:var(--dlg-blue);text-decoration:none;white-space:nowrap}
+#occ-settings #occ-about a:hover {text-decoration:underline}
+@media(max-width:600px){
+  #occ-menu {gap:5px;padding-inline:7px}
+  #occ-bar #occ-prefs {padding:6px 9px;font-size:12px}
+  #occ-settings .occ-widths {grid-template-columns:repeat(auto-fit,minmax(min(100%,8em),1fr))}
+  #occ-settings .occ-pair:not(.occ-fold-options) {grid-template-columns:1fr}
+}
+/* Override both explicit host schemes and inherited colors in portalled UI. */
+html.occ-sheet {--occ-scheme:light}
+html.occ-sheet.occ-dark {--occ-scheme:dark}
+html.occ-sheet,html.occ-sheet body,
+html.occ-sheet :is(#occ-settings,#occ-bar,#mastodon,#occ-tabs,#occ-mode,.modal-root,.dropdown-menu,._comp_menu__card) {
+  color-scheme:var(--occ-scheme)!important;
+}
+html.occ-sheet {--occ-canvas:light-dark(#f9f9f9,#181e25)}
+html.occ-sheet,html.occ-sheet body,html.occ-sheet #mastodon,
+html.occ-sheet #mastodon ._comp_columns_area__root {
+  background-color:var(--occ-canvas)!important;
+  color:var(--occ-ink)!important;
+}
+html.occ-sheet #mastodon .scrollable {
+  background-color:var(--occ-surface)!important;
+  color:var(--occ-ink)!important;
+}
+/* Stop the cell surface at the last row, even beside a full-height sidebar.
+   DM and compose have their own viewport-sized scrolling panes. */
+html.occ-sheet:not([data-occ-view=dm],[data-occ-view=publish]) #mastodon {
+  & main._comp_columns_area__main, & main > ._comp_column__root {
+    align-self:start;min-height:0!important;height:auto!important
+  }
+}
+html.occ-sheet body,html.occ-sheet #mastodon {
+  --color-bg-brand-softest:light-dark(#edf2fa,#303b49);
+  --color-text-brand:var(--occ-blue);
+  --color-bg:var(--occ-surface);--color-bg-secondary:var(--occ-muted);
+  --color-text-primary:var(--occ-ink);--color-text-secondary:var(--occ-secondary);
+  --color-text-tertiary:var(--occ-secondary);--color-border-primary:var(--occ-grid-color);
+}
+html.occ-sheet :is(.announcements__root,.announcements) {
+  background:transparent!important;color:var(--color-text-primary)!important;
+}
+html.occ-sheet :is(.announcements__content,.announcements__range,.announcements__pagination,.announcements__slide,.reactions-bar) {
+  color:var(--color-text-primary);
+}
+html.occ-sheet .announcements__content a {color:var(--color-text-brand)}
+html.occ-sheet :is(.dropdown-menu,._comp_menu__card,.search__popout__menu) {
+  background-color:var(--color-bg);color:var(--color-text-primary);
+}
+html.occ-sheet #mastodon :is(._feat_navigation_panel__root,._comp_column_header__root,.compose-form,._feat_compose_trigger__composeForm) {
+  background-color:var(--color-bg);color:var(--color-text-primary);
+}
+html.occ-sheet #mastodon :is(._comp_status_content__text,._comp_column_header__title,.display-name__html,._comp_account_header__name,._comp_number_fields__item) {
+  color:var(--color-text-primary);
+}
+.occ-dark #mastodon :is(._comp_status_content__text,._comp_column_header__title,.display-name__html,._comp_account_header__name,.account__details,._comp_number_fields__item) {color:var(--occ-ink)}
+.occ-dark #mastodon :is(._comp_status_content__text,._comp_account_bio__bio,.search-results__section) a {color:var(--occ-blue)}
+.occ-sheet #mastodon :is(._comp_status_content__text code,._comp_tab_list__root,._feat_account_timeline__filtersWrapper,._feat_account_timeline__tagsWrapper,.account__section-headline,.explore__search-header) {background:transparent!important;color:var(--color-text-primary)}
+.occ-dark #occ-bar select option {background:#262e38;color:var(--occ-ink)}
+
+/* Keep warnings and errors distinct from ordinary sheet controls. */
+html.occ-sheet :is(body,#mastodon,._comp_menu__card,.modal-root) {
+  --color-bg-brand-base:light-dark(#7397bc,#678cb2);
+  --color-bg-brand-soft:light-dark(#dde9f6,#354b62);
+  --color-bg-brand-softest:light-dark(#edf2fa,#303b49);
+  --color-border-brand:light-dark(#7f9dbb,#96b8da);
+  accent-color:light-dark(#527ca8,#98b6d6)
+}
+html.occ-sheet ._comp_form_fields_toggle__toggle {background:light-dark(#a5b0bd,#626f80)!important}
+html.occ-sheet ._comp_form_fields_toggle__input:checked + ._comp_form_fields_toggle__toggle {
+  background:light-dark(#7397bc,#678cb2)!important
+}
+html.occ-sheet :is(._comp_menu__item,.reactions-bar__item):is(:hover,[aria-pressed=true],[aria-checked=true]) {
+  background:var(--occ-highlight)!important;color:var(--color-text-brand)!important
+}
+
+/* The account's root scrollbar palette can differ from the sheet theme. */
+html.occ-sheet {
+  --occ-thumb:light-dark(#a6b1bd,#78899b);
+  --occ-thumb-hover:light-dark(#7b8c9e,#a2b3c5);
+  --occ-track:light-dark(#f4f6f8,#222b35);
+  &, & body, & :is(#mastodon,.scrollable,textarea,#occ-tabs,.dropdown-menu,
+    ._comp_menu__card,._comp_columns_area__navigationWrapper,._comp_columns_area__birdUiSidebar,
+    .modal-root__container,._feat_compose__textareaWrapper) {
+    scrollbar-color:var(--occ-thumb) var(--occ-track)!important
+  }
+  /* Fallback for Chromium versions that use the WebKit pseudo-elements. */
+  &::-webkit-scrollbar-thumb, & body::-webkit-scrollbar-thumb, & body *::-webkit-scrollbar-thumb {
+    background-color:var(--occ-thumb)!important;
+  }
+  &::-webkit-scrollbar-thumb:hover, & body::-webkit-scrollbar-thumb:hover,
+  & body *::-webkit-scrollbar-thumb:hover, & body *::-webkit-scrollbar-thumb:active {
+    background-color:var(--occ-thumb-hover)!important
+  }
+  &::-webkit-scrollbar-track, & body::-webkit-scrollbar-track, & body *::-webkit-scrollbar-track {
+    background-color:var(--occ-track)!important
+  }
+}

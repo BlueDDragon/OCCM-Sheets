@@ -1,0 +1,55 @@
+html:not(.occ-sheet) .occ-name-tools,.occ-name-tools:empty,html:not(.occ-sheet) .occ-source,.occ-sheet .occ-source[hidden] {display:none!important}
+html.occ-sheet #mastodon [data-occ-closed],
+html.occ-sheet [data-occ-kind][data-occ-closed] {display:none!important}
+html.occ-sheet #mastodon .about__header__hero:has(.occ-fold[aria-expanded=false]) {
+  aspect-ratio:auto!important;height:auto!important;min-height:0!important;padding:0!important;
+  background:none!important;border-radius:0!important
+}
+html.occ-sheet #mastodon .about__header__hero:has(.occ-fold[aria-expanded=false]) canvas {display:none!important}
+/* The attachment frame stays mounted when OCCM Sheets hides its card. */
+html.occ-sheet #mastodon ._comp_status_attachments__cardMedia:has(> .occ-fold[data-kind=cards][aria-expanded=false]) {
+  border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible
+}
+.occ-sheet .occ-bg-off {background-image:none!important}
+.occ-sheet .occ-fold,.occ-sheet .occ-source {
+  font:var(--occ-type); white-space:nowrap; text-decoration:none;
+  color:var(--occ-blue);margin-inline-end:5px;max-width:100%;
+  background:transparent;border:0;cursor:pointer;vertical-align:middle;position:relative;z-index:1;
+}
+.occ-sheet .occ-fold:focus-visible {outline:2px solid var(--occ-blue);outline-offset:1px}
+.occ-sheet .occ-fold[aria-expanded=true] {color:var(--occ-blue)}
+.occ-sheet .occ-fold[data-kind=emoji] {padding:0}
+.occ-sheet .occ-fold[data-kind=banners] {margin:5px 12px}
+.occ-sheet [data-occ-kind=avatars]:not(.occ-folded) {margin:0!important;position:relative;inset:auto}
+.occ-sheet .occ-fold[data-kind=avatars] {align-self:center;flex:none;min-width:0}
+.occ-sheet .dm-message-item > :is(.occ-fold,[data-occ-kind=avatars]) {grid-column:1}
+.occ-sheet :is(.announcements__root,.notification-group,.dm-chat-room-item) .occ-fold {white-space:normal}
+.occ-sheet :is(.account-gallery__container,.compose-form__uploads) .occ-fold {width:auto}
+.occ-sheet #occ-tools #occ-collapse {margin-left:10px}
+#occ-settings .occ-fold-options {gap:6px 12px;margin-bottom:12px}
+#occ-settings .occ-fold-options label {margin:2px 0}
+#occ-settings #occ-all {margin:0 8px 6px 0}
+@media(min-width:901px) {
+  .occ-sheet article[data-occ-row] > header > .occ-fold[data-kind=avatars] {
+    grid-area:1/2/7/3;align-self:start;justify-self:start;margin:29px 0 2px var(--occ-cell-x);padding:0;z-index:2;
+  }
+  .occ-sheet article[data-occ-row] > header:has(> .occ-fold[data-kind=avatars]) ._comp_status_header__nameLink {padding-bottom:25px!important}
+  .occ-sheet article[data-occ-row] > header > ._comp_status_header__avatar:not(.occ-folded) {
+    grid-area:1/2/7/3;align-self:start;justify-self:start;margin:53px var(--occ-cell-x) var(--occ-cell-y)!important;
+    width:48px;height:48px;z-index:2;
+  }
+  .occ-sheet article[data-occ-row] > header .occ-name-tools {
+    grid-area:1/2/7/3;align-self:start;display:flex;flex-wrap:wrap;min-width:0;
+    margin:52px 6px 4px var(--occ-cell-x);z-index:3
+  }
+  .occ-sheet article[data-occ-row] > header:has(> ._comp_status_header__avatar:not(.occ-folded)) .occ-name-tools {margin-top:110px}
+  .occ-sheet article[data-occ-row] > header .occ-name-tools .occ-fold {white-space:normal;overflow-wrap:anywhere;margin:0 3px 0 0}
+  .occ-sheet article[data-occ-row] > header > .occ-fold[data-kind=avatars] {max-width:calc(100% - 10px)}
+  .occ-sheet article[data-occ-row] > header ._comp_status_header__nameLink {min-width:0;max-width:100%;box-sizing:border-box}
+
+}
+.occ-sheet .account-gallery__container > button.occ-fold {
+  grid-column:1/-1;justify-self:stretch;text-align:left;
+  padding:8px 16px;border-bottom:var(--occ-line);width:100%;margin:0
+}
+.occ-sheet ._comp_account_header__barWrapper > .occ-fold {align-self:flex-start;justify-self:start}

@@ -1,0 +1,319 @@
+/* The format bar controls sheet text, leaving menus and dialogs independent. */
+html.occ-sheet #occ-columns.occ-no-spare > span:nth-last-child(-n+2) {display:none}
+html.occ-sheet[data-occ-thread] #mastodon main ._comp_column_header__root:has([data-occ-heading=title]) {
+  position:sticky!important;top:var(--occ-head)!important;z-index:3
+}
+html.occ-sheet #mastodon main {
+  --occ-ink:light-dark(#000,#e7edf5);
+  --color-text-primary:var(--occ-ink);
+  color:var(--occ-ink)
+}
+/* Keep the host's smoothing out of cell text and native form controls. */
+html.occ-sheet #mastodon :is(main,._comp_columns_area__navigationWrapper,._comp_columns_area__birdUiSidebar) {
+  &, & :where(input,textarea,select,button,a,[contenteditable=true],.notification-group,
+    .dm-message-item,.dm-chat-room-item,._comp_status_content__text) {
+    -webkit-font-smoothing:auto!important
+  }
+}
+html.occ-sheet #mastodon main :is([data-occ-heading],h1,._comp_column_header__title,
+  ._comp_status_header__nameLink,._comp_status_header__date,._comp_status_content__text,
+  ._comp_status_content__text p,._comp_status_meta__meta,._comp_status_meta__meta :is(a,span,time,li),
+  [data-occ-notice],[data-occ-notice] :is(p,h2,span),[data-occ-extra],[data-occ-load]) {
+  letter-spacing:normal!important
+}
+/* Numbered rows share the letter strip's type, independent of post formatting. */
+html.occ-sheet #mastodon main :is([data-occ-index],[data-occ-heading],article[data-occ-row],
+  .dm-chat-room-list-header__search,.dm-chat-room-item)::before {
+  text-rendering:auto;font:var(--occ-header-font)!important;color:var(--occ-header-ink)!important;
+  border-right-color:var(--occ-header-rule)!important
+}
+@media(min-width:901px) {
+  html.occ-sheet #mastodon main :is([data-occ-index],article[data-occ-row]):not(.notification-group--unread)::before {
+    box-shadow:0 1px var(--occ-header-rule)
+  }
+}
+html.occ-sheet.occ-initial-cell #mastodon main :is([data-occ-index="1"],article[data-occ-row="1"])::before,
+html.occ-sheet #mastodon main article[data-occ-row]:has([data-occ-active])::before {
+  background:var(--occ-selected-header)!important;color:var(--occ-selected-ink)!important;font-weight:700!important
+}
+html.occ-sheet #mastodon main :is([data-occ-heading],[data-occ-result],article[data-occ-row],.notification-group,
+  .notification-ungrouped__header,.search-results__section,.dm-message-item,.dm-chat-room-item,
+  .dm-chat-room-header,.dm-chat-room-list-header,.announcements,._comp_account_header__barWrapper,
+  ._comp_account_header__numberFields,._comp_account_bio__bio,._comp_account_header__fieldList,
+  ._comp_account_header__bioButtonsWrapper,.dm-date-separator) {
+  &, & :where(:not(svg,svg *,.sr-only,.invisible,.invisible *)) {font-family:var(--occ-font),sans-serif!important;font-size:var(--occ-size)!important;line-height:var(--occ-leading)!important}
+}
+html.occ-sheet #mastodon main :is([data-status-action],.notification-group__main__header__wrapper,
+  ._comp_status__contentWrapper,.dm-message-item)::before {
+  font-family:var(--occ-font),sans-serif!important;font-size:var(--occ-size)!important;line-height:var(--occ-leading)!important
+}
+html.occ-sheet #mastodon main :is(article[data-occ-row],.notification-group)::before {
+  padding-top:var(--occ-cell-y)!important;box-sizing:border-box;overflow-wrap:anywhere
+}
+/* Keep the native button, its accessible name, and its handlers. */
+html.occ-sheet #mastodon main [data-occ-heading=title] [data-occ-label] {
+  width:100%!important;min-width:0!important;max-width:100%;height:auto!important;aspect-ratio:auto!important;
+  min-height:calc(var(--occ-row-min) - 1px);font-weight:400!important;display:flex;align-items:center;justify-content:center;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  color:var(--color-text-primary);margin:0!important;padding:2px!important;
+  white-space:normal;text-align:center;word-break:keep-all;overflow-wrap:anywhere
+}
+html.occ-sheet #mastodon main [data-occ-heading=title] [data-occ-label] svg {display:none!important}
+html.occ-sheet #mastodon main [data-occ-heading=title] [data-occ-label]::before {content:none!important}
+html.occ-sheet #mastodon main [data-occ-heading=title] [data-occ-label]::after {
+  content:"[" attr(data-occ-label) "]"!important;position:static!important;display:block!important;
+  width:auto!important;height:auto!important;min-width:0;white-space:normal;
+  font:inherit;font-weight:400!important;color:inherit;background:none!important;opacity:1!important
+}
+html.occ-sheet #mastodon main [data-occ-heading=title] [data-occ-label]:hover {background:var(--occ-highlight)!important}
+html.occ-sheet #mastodon main [data-occ-heading=title] ._comp_column_header__leftButton,
+html.occ-sheet #mastodon main [data-occ-heading=title] ._home_timeline_components_announcements__buttonWrapper {
+  width:100%!important;min-width:0;max-width:100%;height:auto!important
+}
+/* Reserve the line directly above the body, below OCCM's native reply link. */
+html.occ-sheet #mastodon main article[data-occ-row] > ._comp_status__mainWrapper[data-occ-recipient-label]::before {
+  content:attr(data-occ-recipient-label)!important;grid-area:3/3;display:block;
+  position:static;inset:auto;width:auto;height:auto;min-width:0;box-sizing:border-box;
+  border:0;background:none;white-space:normal;overflow-wrap:anywhere
+}
+html.occ-sheet #mastodon main article[data-occ-row] > ._comp_status__mainWrapper[data-occ-recipient-label]::before,
+html.occ-sheet #mastodon main article[data-occ-row] > ._comp_status_prepend__root:has(> ._comp_status_prepend__replyIcon) {
+  margin:0!important;padding:3px var(--occ-cell-x)!important;
+  font:var(--occ-type)!important;color:var(--occ-secondary)!important
+}
+html.occ-sheet #mastodon main article[data-occ-row] > ._comp_status_prepend__root:has(> ._comp_status_prepend__replyIcon) > a {
+  font:inherit!important;color:inherit!important;margin:0!important;padding:0!important
+}
+/* OCCM places the recipient in a raw text node beside the name. Keep its links intact. */
+  html.occ-sheet #mastodon main article[data-occ-recipient] > header ._comp_status_header__name {
+    font-size:0!important;line-height:0!important
+  }
+@media(min-width:901px) {
+  html.occ-sheet #mastodon main article[data-occ-row] > header {
+    --occ-name-end:calc(2 * var(--occ-cell-y) + var(--occ-size) * var(--occ-leading));
+    --occ-avatar-top:calc(var(--occ-name-end) + var(--occ-cell-y) + var(--occ-size) * var(--occ-leading))
+  }
+  html.occ-sheet #mastodon main article[data-occ-row] > header > .occ-fold[data-kind=avatars] {
+    margin-top:var(--occ-name-end);white-space:normal;overflow-wrap:anywhere
+  }
+  html.occ-sheet #mastodon main article[data-occ-row] > header > ._comp_status_header__avatar:not(.occ-folded) {
+    margin-top:var(--occ-avatar-top)!important
+  }
+  html.occ-sheet #mastodon main article[data-occ-row] > header .occ-name-tools {margin-top:var(--occ-avatar-top)}
+  html.occ-sheet #mastodon main article[data-occ-row] > header:has(> ._comp_status_header__avatar:not(.occ-folded)) .occ-name-tools {
+    margin-top:calc(var(--occ-avatar-top) + 55px)
+  }
+  html.occ-sheet #mastodon main article[data-occ-row] [data-status-action]::before {
+    white-space:normal;overflow-wrap:anywhere;max-width:100%
+  }
+}
+@media(max-width:900px){
+  .occ-sheet main [data-occ-heading=title] ._comp_column_header__rightButtons {
+    max-width:50vw;gap:4px;padding:0 4px!important;flex-wrap:wrap
+  }
+}
+
+/* A shortened URL contains zero-width spans for its scheme and omitted suffix. */
+html.occ-sheet #mastodon main a .invisible {
+  position:absolute!important;width:0!important;height:0!important;overflow:hidden!important;
+  clip-path:inset(50%);font-size:0!important;line-height:0!important
+}
+html.occ-sheet #mastodon main :is(._comp_status_content__text,._comp_status_quote__body) a,
+html.occ-sheet #mastodon main .occ-source {white-space:normal;overflow-wrap:anywhere;word-break:normal}
+@media(min-width:901px) {
+  html.occ-sheet:is([data-occ-thread],:has(main [data-occ-extra=lists])) #mastodon main [data-occ-heading=title]::before {content:attr(data-occ-index)!important}
+  html.occ-sheet:is([data-occ-thread],:has(main [data-occ-extra=lists])) #mastodon main [data-occ-heading=title] > ._comp_column_header__leftButton {
+    grid-area:1/2!important;align-self:stretch;border-right:var(--occ-line);box-sizing:border-box
+  }
+  html.occ-sheet:is([data-occ-thread],:has(main [data-occ-extra=lists])) #mastodon main [data-occ-heading=title] > ._comp_column_header__title {
+    grid-area:1/3!important;border-right:0!important
+  }
+  /* The raw recipient text forms an anonymous grid item. Its line box inherits from the grid. */
+  html.occ-sheet #mastodon main article[data-occ-row][data-occ-recipient] {
+    font-size:0!important;line-height:0!important
+  }
+  html.occ-sheet #mastodon main article[data-occ-row][data-occ-recipient] > ._comp_status__mainWrapper > ._comp_status__contentWrapper {
+    margin-block:0!important;padding-block:5px!important
+  }
+}
+html.occ-sheet #mastodon main button[data-occ-load] {
+  position:relative;display:grid;grid-template-columns:var(--occ-cols);align-items:stretch;
+  padding:0!important;margin:0!important;width:100%;height:auto;min-height:var(--occ-row-min);gap:0;
+  border:0;border-bottom:var(--occ-line);border-radius:0;background:transparent;
+  font-size:0!important;color:var(--color-text-primary);box-sizing:border-box
+}
+html.occ-sheet #mastodon main button[data-occ-load] > :not(.sr-only) {display:none!important}
+html.occ-sheet #mastodon main button[data-occ-load]::before,
+html.occ-sheet #mastodon main button[data-occ-load]::after {
+  display:flex;align-items:center;position:static;border-right:var(--occ-line);padding:var(--occ-cell-pad);
+  font:var(--occ-type);box-sizing:border-box;background:none;white-space:normal
+}
+html.occ-sheet #mastodon main button[data-occ-load]::before {
+  content:attr(data-occ-index);grid-area:1/1;justify-content:center;color:var(--color-text-secondary);padding-inline:0
+}
+html.occ-sheet #mastodon main button[data-occ-load]::after {
+  content:"[" attr(data-occ-load) "]";color:var(--occ-blue);grid-area:1/2;justify-content:flex-start
+}
+html.occ-sheet #mastodon main button[data-occ-load]:hover {background:var(--occ-highlight)}
+@media(max-width:900px){
+  html.occ-sheet #mastodon main button[data-occ-load] {grid-template-columns:34px 1fr}
+}
+
+/* A single numbered row for the active notice. OCCM owns pagination and reactions. */
+html.occ-sheet #mastodon main [data-occ-heading=announcement] {
+  align-items:start!important;min-width:0;
+  &::before {align-self:stretch;align-items:start;padding-top:6px}
+  & > .announcements,& .announcements__header,& .announcements__pagination {display:contents!important}
+  & > .announcements::before {
+    content:"공지사항";grid-area:1/2;align-self:stretch;padding:var(--occ-cell-pad);
+    border-right:var(--occ-line);font-weight:600;overflow-wrap:anywhere
+  }
+  & > .occ-fold {grid-area:1/2;margin:calc(9px + 1.45em) 8px 4px;white-space:normal;min-width:0}
+  & .announcements__mastodon {grid-area:1/2;margin:calc(15px + 2.9em) 8px 6px;max-width:calc(100% - 16px)}
+  & .announcements__slides {
+    grid-area:1/3;display:block!important;min-width:0;max-width:100%;width:100%;
+    transform:none!important;height:auto!important;transition:none!important
+  }
+  & .announcements__slide {
+    display:none!important;min-width:0;max-height:none;height:auto;overflow:visible;
+    margin:0;padding:var(--occ-cell-pad);box-sizing:border-box;overflow-wrap:anywhere
+  }
+  & .announcements__slide.active,& .announcements__slide:only-child {display:block!important}
+  & :is(.announcements__content,.announcements__range,.announcements__content p) {
+    padding:0;margin:0;max-width:100%;white-space:normal;overflow-wrap:anywhere
+  }
+  & .announcements__range {display:block;font-weight:400;color:var(--color-text-secondary);margin-bottom:4px}
+  & .reactions-bar {
+    display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;
+    margin:4px 0 0;padding:0;max-width:100%;width:auto;
+    & > button:is(.reactions-bar__item,._comp_button__iconOnly) {
+      display:inline-flex;align-items:center;justify-content:start;gap:0!important;
+      position:relative;min-width:0;min-height:0;width:auto;height:auto;max-width:100%;
+      margin:0;padding:0;aspect-ratio:auto;background:none;border:0;border-radius:0;
+      box-shadow:none;color:var(--occ-blue);font:var(--occ-type);letter-spacing:normal;
+      transform:none!important;transition:none;cursor:pointer;
+      &::before,&::after {
+        position:static;display:inline;inset:auto;width:auto;height:auto;opacity:1;
+        background:none;border:0;box-shadow:none;font:inherit;color:inherit;overflow-wrap:anywhere
+      }
+      &:hover {background:var(--occ-highlight);text-decoration:underline}
+      &:focus-visible {outline:2px solid currentColor;outline-offset:2px}
+      &:disabled {opacity:.55;cursor:default}
+    }
+    & > .reactions-bar__item {
+      &::before {content:"[이모지"}
+      &::after {content:"]"}
+      & .reactions-bar__item__emoji {
+        position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)
+      }
+      & .reactions-bar__item__count {margin:0 0 0 .25em;padding:0;color:inherit;font:inherit}
+      &:is(.active,[aria-pressed=true]) {background:var(--occ-highlight);font-weight:600}
+    }
+    & > ._comp_button__iconOnly {
+      & > svg {display:none}
+      &::before {content:"[이모지 추가]"}
+      &::after {content:none}
+    }
+  }
+  & .announcements__pagination > span {grid-area:1/4;justify-self:center;padding:5px 0}
+  & :is(.announcements__close-button,.announcements__pagination button) {
+    display:flex;position:static!important;align-items:center;justify-content:center;
+    min-width:0;width:100%!important;height:auto!important;min-height:calc(var(--occ-row-min) - 1px);aspect-ratio:auto;
+    background:none;border:0;border-radius:0;box-shadow:none;padding:4px 0!important;
+    color:var(--occ-blue);overflow-wrap:anywhere;
+    & svg {display:none}
+    &::before {content:none}
+    &::after {position:static;background:none;font:inherit;white-space:normal}
+    &:hover {background:var(--occ-highlight);text-decoration:underline}
+  }
+  & .announcements__pagination button:first-of-type {grid-area:1/5}
+  & .announcements__pagination button:first-of-type::after {content:"[이전]"}
+  & .announcements__pagination button:last-of-type {grid-area:1/6}
+  & .announcements__pagination button:last-of-type::after {content:"[다음]"}
+  & .announcements__close-button {grid-area:1/10}
+  & .announcements__close-button::after {content:"[닫기]"}
+}
+@media(max-width:900px) {
+  html.occ-sheet #mastodon main [data-occ-heading=announcement] {
+    grid-template-columns:34px minmax(0,1fr) repeat(4, minmax(0,3em))!important;
+    &::before {grid-row:1/3}
+    & > .announcements::before {grid-area:1/2}
+    & .announcements__slides {grid-area:2/2/3/-1;border-top:var(--occ-line)}
+    & .announcements__pagination > span {grid-area:1/3}
+    & .announcements__pagination button:first-of-type {grid-area:1/4}
+    & .announcements__pagination button:last-of-type {grid-area:1/5}
+    & .announcements__close-button {grid-area:1/6}
+  }
+}
+
+/* Some list explanations are bare text nodes. Reserve the gutter and A
+   without wrapping or replacing OCCM's text, links or empty-state actions. */
+html.occ-sheet #mastodon main [data-occ-notice] {
+  --notice-num:var(--occ-gutter);
+  --notice-label:var(--occ-col-a,12vw);
+  position:relative;display:block;flex:none;box-sizing:border-box;
+  width:100%;max-width:none;height:auto;min-height:var(--occ-row-min);margin:0;
+  --notice-inset:calc(var(--notice-num) + var(--notice-label) + var(--occ-cell-x));
+  padding:var(--occ-cell-pad);padding-left:var(--notice-inset);
+  /* Only the plain pending-mentions notice carries OCCM's inline padding. */
+  &.notification__filter-bar {
+    padding:var(--occ-cell-y) var(--occ-cell-x) var(--occ-cell-y) var(--notice-inset)!important
+  }
+  border:0;border-bottom:var(--occ-line);border-radius:0;box-shadow:none;background:none;
+  font:var(--occ-type);color:var(--color-text-secondary);
+  text-align:left;white-space:normal;overflow-wrap:anywhere;
+  &::before, &::after {
+    position:absolute;inset:0 auto 0 0;box-sizing:border-box;display:grid;
+    place-items:center;border-right:var(--occ-line);font:inherit;color:inherit
+  }
+  &::before {content:attr(data-occ-index);width:var(--notice-num)}
+  &::after {
+    content:"안내";left:var(--notice-num);width:var(--notice-label);justify-items:start;
+    padding-inline:var(--occ-cell-x);color:var(--occ-ink)
+  }
+  & > span, & ._comp_empty_state_empty_state__content, & :is(h2,p) {
+    max-width:none;width:auto;margin:0;padding:0;text-align:left;color:inherit;font:inherit
+  }
+  & ._comp_empty_state_empty_state__defaultImage {display:none}
+  & a {color:var(--occ-blue)}
+  @media(max-width:900px) {
+    --notice-num:34px;
+    --notice-label:clamp(72px,22vw,125px)
+  }
+  &._comp_empty_state_empty_state__wrapper {
+    & ._comp_empty_state_empty_state__content {display:block}
+    & :is(a,button) svg {display:none}
+    & ._comp_button__label {font:inherit;padding:0;white-space:normal}
+    & h2 {font-weight:600}
+    & > :is(a,button) {
+      justify-self:start;gap:0;width:auto;height:auto;min-height:calc(var(--occ-row-min) - 1px);
+      background:none;border:0;border-radius:0;color:var(--occ-blue);box-shadow:none;
+      &::before,&::after {position:static;inset:auto;background:none;border:0;padding:0;margin:0}
+      &::before {content:"["}
+      &::after {content:"]"}
+      &:hover {background:var(--occ-highlight)}
+    }
+  }
+}
+
+/* Wrap only the native value so selection changes appear immediately. */
+html.occ-sheet #mastodon {
+  & main [data-occ-heading=filters] > button._feat_account_timeline__filterSelectButton {
+    display:block!important;color:var(--occ-blue);text-align:left;
+    & svg {display:none}
+    &::before, &::after {
+      position:static;display:inline!important;background:none;border:0;margin:0;padding:0
+    }
+    &::before {content:"["}
+    &::after {content:"]"}
+  }
+  & main [data-occ-profile=stats] button > time,
+  & :is(main,._comp_columns_area__birdUiSidebar) ._feat_compose__toolbar > ._feat_compose__flexGrowWrap > button > ._comp_button__label {
+    display:inline;color:var(--occ-blue);
+    &::before {content:"["}
+    &::after {content:"]"}
+  }
+  & :is(main,._comp_columns_area__birdUiSidebar) ._feat_compose__toolbar > ._feat_compose__flexGrowWrap > button:has(> ._comp_button__label) > svg {
+    display:none
+  }
+}

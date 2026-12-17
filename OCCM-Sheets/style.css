@@ -1,0 +1,304 @@
+/* Shared sheet metrics. Native controls and dialogs retain their own sizing. */
+#occ-storage-notice {
+  position:fixed;z-index:101;bottom:calc(var(--occ-tab-height,37px) + 8px);left:12px;
+  display:flex;align-items:center;gap:12px;max-width:min(560px,calc(100vw - 24px));
+  padding:8px 12px;box-sizing:border-box;border:1px solid var(--occ-grid-color,#c4c7c5);
+  background:var(--occ-surface,#fff);color:var(--occ-ink,#202124);font:13px/1.5 Arial,sans-serif;
+  color-scheme:var(--occ-scheme,light);overflow-wrap:anywhere
+}
+#occ-storage-notice button {
+  flex:none;background:none;border:0;padding:2px;color:var(--occ-blue,#174ea6);font:inherit;cursor:pointer
+}
+html.occ-sheet {
+  --occ-ui-font:"OCCM Google Sans","Google Sans",Roboto,Arial,sans-serif,RobotoDraft,Helvetica;
+  --occ-popup-size:max(14px,var(--occ-size));
+  --occ-menu-font:Roboto,RobotoDraft,Helvetica,Arial,"Apple SD Gothic Neo",sans-serif;
+  --occ-toolbar:light-dark(#f0f4f9,#303b49);
+  --occ-ui-text:light-dark(#444746,#e7edf5);
+  --occ-surface:light-dark(#fff,#1d232b);
+  --occ-muted:light-dark(#f4f7fb,#262e38);
+  --occ-highlight:light-dark(#f3f5f7,#373d45);
+  --occ-ink:light-dark(#202124,#e7edf5);
+  --occ-secondary:light-dark(#435166,#cbd7e4);
+  --occ-blue:light-dark(#174ea6,#afd1ff);
+  --occ-warning:light-dark(#b3261e,#ff9e99);
+  --occ-gutter:46px;
+  --occ-tab-height:37px;
+  --occ-header-font:400 11px/16px var(--occ-ui-font);
+  --occ-header-ink:light-dark(#3c4043,#cbd7e4);
+  --occ-header-rule:light-dark(#c4c7c5,#58687a);
+  --occ-header-line:1px solid var(--occ-header-rule);
+  --occ-selected-header:light-dark(#d3e3fd,#304d70);
+  --occ-selected-ink:light-dark(#001d35,#e7edf5);
+  --occ-grid-color:light-dark(#e1e1e1,#465363);
+  --occ-line:1px solid var(--occ-grid-color);
+  --occ-thread-line:1px solid light-dark(#e6e9ed,#39434e);
+  --occ-cell-x:4px;
+  --occ-cell-y:3px;
+  --occ-cell-pad:var(--occ-cell-y) var(--occ-cell-x);
+  --occ-leading:1.35;
+  --occ-type:400 var(--occ-size)/var(--occ-leading) var(--occ-font),sans-serif;
+  --occ-strong:500 var(--occ-size)/var(--occ-leading) var(--occ-font),sans-serif;
+  --occ-row-min:max(25px,calc(var(--occ-size) * var(--occ-leading) + 2 * var(--occ-cell-y) + 1px));
+}
+#occ-bar, #occ-mode {font:13px/1.4 Arial,sans-serif;color:light-dark(#222b30,#e7edf5);position:fixed;z-index:100;box-sizing:border-box}
+#occ-bar {inset:0 0 auto;background:light-dark(#f8fafd,#262e38);box-shadow:0 1px var(--occ-header-rule);color-scheme:light}
+#occ-bar * {box-sizing:border-box}
+#occ-mode {bottom:15px;right:16px;border:1px solid light-dark(#c9d1d8,#465363);padding:5px 12px;background:var(--occ-surface,light-dark(white,#1d232b));color:var(--occ-blue,light-dark(#174ea6,#afd1ff));cursor:pointer;border-radius:20px;box-shadow:0 1px 4px #1232}
+#occ-mode:hover {background:light-dark(#edf2fa,#303b49)}
+html:not(.occ-sheet) :is(#occ-bar,.occ-fold),.occ-sheet .occ-folded {display:none!important}
+#occ-menu,#occ-links,#occ-links span,#occ-tools,#occ-formula {display:flex;align-items:center;white-space:nowrap}
+#occ-menu {height:65px;gap:8px;padding:0 16px}
+#occ-menu > svg {flex:none;width:32px;height:32px;margin-right:-2px;transform:translateY(-1.5px)}
+#occ-file {min-width:0;flex:1;align-self:stretch;padding-top:10px}
+#occ-menu input {display:block;height:24px;margin:0;font:400 18px/22px var(--occ-ui-font);color:light-dark(#1f1f1f,#e7edf5);
+  width:min(95%,430px);border-radius:4px;border:1px solid transparent;padding:0 6px;background:transparent}
+#occ-menu,#occ-tools,#occ-formula {
+  font:400 14px/20px var(--occ-ui-font);color:var(--occ-ui-text);text-rendering:auto
+}
+#occ-links {color:light-dark(#1f1f1f,#e7edf5);font:400 14px/18px var(--occ-ui-font)}
+/* Match Sheets on macOS without changing the toolbar or sheet cells. */
+#occ-menu,#occ-menu input,#occ-links,#occ-links :is(a,button) {-webkit-font-smoothing:auto!important}
+#occ-bar #occ-links :is(a,button) {height:24px;padding:2px 7px;border:1px solid transparent;line-height:18px;letter-spacing:.1px}
+#occ-bar #occ-links :is(a,button):is(:hover,:active,:focus,[aria-current],[aria-pressed]) {
+  background:transparent!important;color:inherit!important;box-shadow:none!important;transition:none!important
+}
+#occ-menu input:hover {border-color:light-dark(#ccc,#465363)}
+#occ-links,#occ-tools {overflow:auto;scrollbar-width:none}
+#occ-bar :is(a,button,select) {font:inherit;background:none;color:inherit;border:0;padding:0 8px;margin:0;text-decoration:none;border-radius:4px;cursor:pointer;flex:none}
+#occ-bar :is(a,button,select):hover {background:var(--occ-highlight)}
+#occ-bar #occ-tools [aria-pressed=true] {background:light-dark(#d3e3fd,#304d70);color:light-dark(#003e85,#afd1ff)}
+#occ-bar :is(#occ-top,#occ-prefs) {height:40px;padding:0 16px;border-radius:20px;font-weight:500}
+#occ-bar #occ-top {background:light-dark(#c2e7ff,#304d70);color:light-dark(#004a77,#afd1ff)}
+#occ-tools {height:40px;margin:0 16px 8px;padding:0 8px;background:var(--occ-toolbar);border-radius:28px;gap:2px;font-weight:500}
+#occ-tools hr {flex:none;width:1px;height:20px;border:0;background:light-dark(#c4c7c5,#58687a);margin:0 6px}
+#occ-bar #occ-tools :is(button,select) {min-width:30px;height:30px;padding:0 5px}
+#occ-bar #occ-tools :is(button,select):hover {background:light-dark(rgb(68 71 70 / 8%),rgb(255 255 255 / 10%))}
+#occ-bar #occ-tools button[data-key] {width:30px}
+#occ-bar #occ-tools #occ-clear {display:grid;place-items:center;width:30px;padding:0}
+#occ-bar #occ-tools :is(#occ-minus,#occ-plus) {width:24px;min-width:24px;height:24px;padding:0;font-size:18px}
+#occ-tools select {width:97px}
+#occ-tools option {font-family:var(--occ-menu-font)}
+#occ-tools output {flex:none;width:34px;height:24px;line-height:22px;text-align:center;border:1px solid light-dark(#747775,#8795a6);border-radius:4px}
+#occ-tools output.occ-decimal {font-size:11px;font-variant-numeric:tabular-nums}
+#occ-formula {--address-width:107px;position:relative;height:29px;padding:0 16px 0 0;background:var(--occ-surface);font-size:13px}
+#occ-formula::before {content:"";position:absolute;inset:0 auto 0 calc(var(--address-width) - 1px);border-left:var(--occ-line);pointer-events:none}
+#occ-columns,#occ-tabs {text-rendering:auto}
+#occ-address,#occ-formula textarea {-webkit-font-smoothing:auto!important}
+#occ-address {color:light-dark(#000,#e7edf5);flex:none;width:var(--address-width);padding-left:14px;overflow:hidden;text-overflow:ellipsis}
+#occ-formula i {flex:none;width:34px;text-align:center;font:italic 17px Georgia;color:light-dark(#666,#b9c6d5)}
+#occ-formula textarea {
+  flex:1;min-width:0;resize:none;padding:0;margin:0;
+  border:1px solid transparent;border-radius:3px;background:var(--occ-surface);
+  color:light-dark(#1f1f1f,#e7edf5);font:400 12px/23px var(--occ-ui-font);white-space:pre-wrap;overflow-wrap:anywhere
+}
+#occ-bar #occ-formula textarea:focus {outline:none;box-shadow:none;border-color:transparent}
+#occ-count {flex:none;font:12px var(--occ-ui-font);font-variant-numeric:tabular-nums;color:var(--color-text-secondary,var(--occ-secondary))}
+#occ-bar #occ-formula :is(#occ-count,#occ-publish,#occ-compose,#occ-preview-close) {margin-left:12px}
+#occ-bar #occ-formula:has(#occ-preview[hidden]) #occ-publish[hidden] + #occ-compose {margin-left:auto}
+#occ-formula textarea:not([hidden]) {height:auto;min-height:25px;max-height:94px;field-sizing:content}
+#occ-formula:has(textarea:not([hidden])) {height:auto;min-height:29px;padding-block:2px}
+@media(max-width:600px){
+  #occ-tools {margin-inline:6px}
+  #occ-formula {--address-width:48px;padding-right:6px}
+  #occ-address {padding-left:6px}
+  #occ-bar #occ-formula :is(#occ-count,#occ-publish,#occ-compose,#occ-preview-close) {margin-left:6px}
+}
+@media(max-width:480px){
+  #occ-formula:has(textarea:not([hidden])) {flex-wrap:wrap}
+  #occ-formula textarea {flex-basis:calc(100% - var(--address-width) - 34px)}
+  #occ-bar #occ-formula :is(#occ-count,#occ-preview-close) {margin-left:auto}
+}
+#occ-columns {display:grid;grid-template-columns:var(--occ-cols);margin-left:var(--occ-nav);margin-right:var(--occ-aside);background:light-dark(#fff,#262e38);border-top:var(--occ-header-line);height:24px;text-align:center;font:var(--occ-header-font);line-height:23px;color:var(--occ-header-ink)}
+#occ-columns span {border-right:var(--occ-header-line);overflow:hidden}
+#occ-columns span:first-child {
+  background:light-dark(#f8f9fa,#262e38);
+  border-right:5px solid var(--occ-header-rule);
+  border-bottom:4px solid var(--occ-header-rule)
+}
+#occ-columns .current {background:var(--occ-selected-header);color:var(--occ-selected-ink);font-weight:700}
+.occ-sheet {--occ-nav:0px;--occ-aside:0px;--occ-head:166px;--occ-action:clamp(54px,5.3vw,85px);--occ-empty:clamp(0px,calc(25vw - 280px),100px);
+  --occ-cols:var(--occ-gutter) clamp(116px,12vw,195px) minmax(0,1fr) 105px repeat(6,var(--occ-action)) repeat(2,var(--occ-empty));
+  scroll-padding-top:var(--occ-head)}
+.occ-sheet.occ-nav {--occ-nav:240px}
+.occ-sheet.occ-side {--occ-aside:300px}
+.occ-sheet:is(.occ-nav,.occ-side) {--occ-empty:0px;--occ-action:54px}
+.occ-sheet body {padding-top:var(--occ-head)!important}
+/* The body already reserves both fixed bars. Let long feeds grow naturally. */
+html.occ-sheet #mastodon {
+  &, & > div:has(> .ui), & .ui, & ._comp_columns_area__root {
+    box-sizing:border-box;
+    min-height:max(0px,100dvh - var(--occ-head) - var(--occ-tab-height))!important
+  }
+}
+.occ-sheet #mastodon {background:var(--occ-surface);color:var(--occ-ink);font:var(--occ-type);color-scheme:light}
+.occ-sheet main._comp_columns_area__main {border-inline:0!important}
+.occ-sheet ._comp_columns_area__root {grid-template-columns:0 var(--occ-nav) minmax(0,1fr) var(--occ-aside) 0!important;gap:0!important}
+.occ-sheet :is(._comp_columns_area__main,._comp_column__root,._comp_columns_area__navigationWrapper,._comp_columns_area__birdUiSidebar) {width:100%!important;max-width:none!important;min-width:0!important;background:var(--occ-surface)!important;border-radius:0!important}
+.occ-sheet:not(.occ-nav) ._comp_columns_area__navigationWrapper,
+.occ-sheet:not(.occ-side) ._comp_columns_area__birdUiSidebar {display:none!important}
+
+.occ-sheet :is(._feat_navigation_panel__root,._comp_columns_area__birdUiSidebar) {top:var(--occ-head)!important;max-height:calc(100vh - var(--occ-head))!important;overflow:auto}
+.occ-sheet ._comp_column_header__root {position:relative!important;top:0!important;background:var(--occ-surface)!important}
+
+.occ-sheet .occ-fold {font:var(--occ-type);cursor:pointer;color:var(--occ-blue);background:none;border:0;padding:2px 0;width:fit-content}
+.occ-sheet .occ-fold:hover {text-decoration:underline}
+.occ-sheet [data-occ-active] {outline:2px solid light-dark(#3271ea,#8ab4f8)!important;outline-offset:-2px}
+.occ-sheet ._comp_status_content__text {font:var(--occ-type)!important;text-align:var(--occ-align);overflow-wrap:anywhere}
+.occ-sheet.occ-bold ._comp_status_content__text {font-weight:bold!important}
+.occ-sheet.occ-italic ._comp_status_content__text {font-style:italic!important}
+.occ-sheet.occ-underline ._comp_status_content__text {text-decoration:underline}
+@media(min-width:901px){
+.occ-sheet article[data-occ-row]._comp_status__root {
+  position:relative;display:grid!important;grid-template-columns:var(--occ-cols);
+  grid-template-rows:auto auto auto auto 1fr auto;padding:0!important;gap:0!important;align-items:stretch;
+  background:transparent!important;border-bottom:var(--occ-line)!important;border-radius:0!important;color:var(--occ-ink);min-height:var(--occ-height,44px)}
+.occ-sheet article[data-occ-row]::before {content:attr(data-occ-row);background:transparent;color:var(--occ-secondary);font:var(--occ-type);text-align:center;grid-area:1/1/7/2;border-right:var(--occ-line)}
+.occ-sheet article[data-occ-row] :is(._comp_status_header__root,._comp_status_header__name,._comp_status_header__accountWrapper,._comp_status__mainWrapper) {display:contents!important}
+.occ-sheet article[data-occ-row] :is(._comp_status_header__separator,._comp_status_header__handle,._comp_status_header__pinnedBadge) {display:none!important}
+.occ-sheet article[data-occ-row] :is(._comp_status_header__nameLink,._comp_status_header__date) {grid-area:1/2/7/3;padding:var(--occ-cell-pad)!important;font:var(--occ-type)!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-right:var(--occ-line);color:var(--occ-ink)}
+.occ-sheet article[data-occ-row] ._comp_status_header__date {grid-area:1/4/7/5;text-align:center;color:var(--occ-secondary);border-inline:0!important}
+.occ-sheet article[data-occ-row] > :is(._comp_status_prepend__root,div:has(> ._comp_status_prepend__badge)) {grid-column:3!important;grid-row:auto!important;display:flex!important;align-items:center;flex-wrap:wrap;gap:6px;min-width:0;margin:0!important;padding:3px var(--occ-cell-x)!important;background:transparent!important;height:auto!important;min-height:0!important}
+/* OCCM can emit the visibility label directly or inside the reply context. */
+.occ-sheet article[data-occ-row] > ._comp_status_prepend__root > a {min-width:0;overflow-wrap:anywhere;white-space:normal}
+.occ-sheet article[data-occ-row] > ._comp_status_prepend__badge,
+.occ-sheet article[data-occ-row] > div ._comp_status_prepend__badge {
+  grid-column:3!important;grid-row:auto!important;justify-self:start;align-self:center;
+  background:transparent!important;position:static!important;transform:none!important;display:inline-flex!important;flex:0 0 auto;
+  box-sizing:border-box;width:fit-content!important;max-width:calc(100% - 16px)!important;
+  height:auto!important;margin:4px 8px!important;padding:2px 6px!important;line-height:16px;
+}
+.occ-sheet article[data-occ-row] ._comp_status_prepend__badge :is(span,bdi),
+.occ-sheet article[data-occ-row] ._comp_status_prepend__badge {
+  white-space:normal!important;overflow-wrap:anywhere;overflow:visible!important;text-overflow:clip!important
+}
+.occ-sheet article[data-occ-row] > ._comp_status__mainWrapper > * {grid-column:3;min-width:0;margin:0!important}
+.occ-sheet article[data-occ-row] > ._comp_status__mainWrapper > footer {display:contents!important}
+.occ-sheet article[data-occ-row] ._comp_status__actions {grid-area:1/5/7/11;display:grid!important;grid-template-columns:subgrid;gap:0!important;height:100%;margin:0!important;padding:0!important}
+.occ-sheet article[data-occ-row] [data-status-action] {
+  position:relative!important;inset:auto!important;box-sizing:border-box!important;display:flex!important;flex-direction:column;justify-content:flex-start;align-items:center;gap:2px!important;
+  border:0!important;border-radius:0!important;
+  height:100%!important;width:100%!important;min-width:0!important;padding:var(--occ-cell-y) 0!important;margin:0!important;
+  font:var(--occ-type)!important;color:var(--occ-ink)!important;grid-row:1}
+.occ-sheet article[data-occ-row] [data-status-action] :is(svg,._comp_status_like_burst_icon__ring,._comp_status_like_burst_icon__confetti) {display:none!important}
+.occ-sheet article[data-occ-row] [data-status-action]::before {content:"[" var(--occ-label) "]"!important;position:static!important;background:none!important;width:auto!important;height:auto!important;opacity:1!important}
+.occ-sheet article[data-occ-row] [data-status-action=reply] {--occ-label:"답글";grid-column:1}
+.occ-sheet article[data-occ-row] [data-status-action=boost] {--occ-label:"부스트";grid-column:2}
+.occ-sheet article[data-occ-row] [data-status-action=favourite] {--occ-label:"관심글";grid-column:3}
+.occ-sheet article[data-occ-row] [data-status-action=share] {--occ-label:"공유";grid-column:4}
+.occ-sheet article[data-occ-row] [data-status-action=bookmark] {--occ-label:"북마크";grid-column:5}
+.occ-sheet article[data-occ-row] [data-status-action=menu] {--occ-label:"기타";grid-column:6}
+.occ-sheet article[data-occ-row] [data-status-action][aria-pressed=true] {color:var(--occ-blue)!important}
+}
+.occ-sheet article[data-occ-row] :is(._comp_status_content__text code,._comp_status_prepend__badge,._comp_status__spoiler button) {background-color:transparent!important}
+.occ-sheet article[data-occ-row] [data-status-action] {background:transparent!important}
+/* One interaction fill for the entire sheet, including compact layouts. */
+.occ-sheet article[data-occ-row]._comp_status__root:hover,
+.occ-sheet article[data-occ-row] [data-status-action]:is(:hover,[aria-pressed=true]) {
+  background:var(--occ-highlight)!important
+}
+@media(max-width:1250px){
+  .occ-sheet:is(.occ-side,.occ-nav) {--occ-nav:0px;--occ-aside:0px}
+  .occ-sheet.occ-nav ._comp_columns_area__navigationWrapper,.occ-sheet.occ-side ._comp_columns_area__birdUiSidebar {position:fixed!important;inset:var(--occ-head) auto 0 0!important;width:260px!important;z-index:90;box-shadow:0 4px 12px #1233;overflow:auto}
+  .occ-sheet.occ-side ._comp_columns_area__birdUiSidebar {left:auto!important;right:0!important;width:300px!important}
+}
+@media(max-width:900px){
+  html.occ-sheet {--occ-head:142px;--occ-gutter:34px}
+  #occ-columns,#occ-top {display:none}
+  .occ-sheet ._comp_columns_area__main {grid-column:1/-1!important}
+
+  .occ-sheet article[data-occ-row] {background:transparent!important;border-bottom:var(--occ-line)!important}
+}
+
+/* Keep the native edit marker inside the time column. */
+@media(min-width:901px){
+  .occ-sheet article[data-occ-row] ._comp_status_header__editedIndicator {
+    grid-area:1/4/7/5;justify-self:end;align-self:start;margin:5px 4px 0 0;z-index:1
+  }
+  .occ-sheet article[data-occ-row] ._comp_status_header__date {padding-inline:3px!important;white-space:normal!important;overflow-wrap:anywhere}
+  .occ-sheet article[data-occ-row] ._comp_status_header__date time {white-space:normal!important}
+  .occ-sheet article[data-occ-row] > header:has(._comp_status_header__editedIndicator) ._comp_status_header__date {padding-top:25px!important}
+  .occ-sheet article[data-occ-row] ._comp_status__contentWrapper {cursor:cell}
+}
+.occ-sheet ._comp_columns_area__navigationWrapper {top:var(--occ-head)!important;height:calc(100vh - var(--occ-head))!important}
+.occ-sheet ._feat_navigation_panel__root {top:0!important}
+
+/* Sheet navigation follows the site's available routes. */
+/* Keep the native links mounted for routing, but remove the floating touch
+   layer above the sheet. Original mode restores OCCM's own breakpoints. */
+html.occ-sheet #mastodon ._feat_navigation_panel_mobile_nav__root {display:none!important}
+html:not(.occ-sheet) #occ-tabs,#occ-compose[hidden] {display:none!important}
+.occ-sheet body {padding-bottom:var(--occ-tab-height)!important}
+.occ-sheet {scroll-padding-bottom:calc(var(--occ-tab-height) + 4px);}
+/* Only the links scroll. The mode button reserves its own width even when
+   the user pans past the selected tab. Original mode keeps its floating button. */
+#occ-footer {display:contents}
+.occ-sheet #occ-footer {
+  position:fixed;inset:auto 0 0;z-index:99;display:flex;align-items:center;
+  height:var(--occ-tab-height);box-shadow:0 -1px var(--occ-grid-color);
+  background:light-dark(#f8fafd,#262e38);color-scheme:var(--occ-scheme)
+}
+#occ-tabs {position:relative;flex:1;min-width:0;display:flex;align-items:stretch;
+  /* Leave room for Chrome to round the maximum scroll offset on fractional tab widths. */
+  padding:0 2px 0 16px;height:var(--occ-tab-height);box-sizing:border-box;overflow-x:auto;scrollbar-width:none;
+  background:inherit;color:var(--occ-ui-text);font:500 14px/20px var(--occ-ui-font);letter-spacing:.4px}
+#occ-tabs :is(a,button) {display:flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;letter-spacing:inherit;
+  color:inherit;background:transparent;border:0;cursor:pointer;text-decoration:none;font:inherit;white-space:nowrap}
+#occ-tabs a {flex-direction:column;min-width:56px;padding:0 16px}
+#occ-tabs a + a {margin-left:2px}
+/* Reserve the selected label's width so the next tab stays under the pointer. */
+#occ-tabs a::after {content:attr(data-tab-label);font-weight:700;height:0;visibility:hidden;overflow:hidden}
+#occ-tabs button {align-self:center;width:34px;height:34px;padding:0}
+#occ-tabs :is(a,button),#occ-tabs :is(a,button):is(:hover,:focus,:active,[aria-current]) {border-radius:0!important}
+#occ-tabs button svg {display:block;width:16px;height:16px;pointer-events:none}
+#occ-tabs #occ-menu-toggle {margin-right:10px}
+#occ-tabs button:disabled {opacity:.45;cursor:default}
+#occ-tabs a:hover,#occ-tabs button:enabled:hover {background:var(--occ-highlight)}
+#occ-tabs a[aria-current] {color:light-dark(#0b57d0,#afd1ff);background:light-dark(#dde3ea,#304d70);font-weight:700}
+.occ-sheet #occ-mode {position:static;flex:none;margin:0 16px 0 12px;height:30px;border-radius:0}
+#occ-bar #occ-formula :is(#occ-publish,#occ-compose,#occ-preview-close) {
+  background:transparent;color:var(--color-text-primary);font-weight:400;line-height:18px;padding:3px 0
+}
+#occ-bar #occ-formula :is(#occ-publish,#occ-compose,#occ-preview-close):enabled:hover {text-decoration:underline}
+#occ-bar #occ-publish:disabled {opacity:.55;cursor:default}
+.occ-sheet :is(._feat_compose_trigger__composeForm,.compose-form) {
+  background:var(--occ-surface);color:var(--occ-ink);border:var(--occ-line);border-radius:6px;padding:12px;box-sizing:border-box}
+.occ-sheet :is(._feat_compose_trigger__composeForm,.compose-form) :is(textarea,[contenteditable=true]) {
+  color:var(--occ-ink);background:var(--occ-surface);caret-color:var(--occ-blue);outline:var(--occ-line);outline-offset:3px;
+  font:var(--occ-size)/1.55 var(--occ-font),sans-serif}
+.occ-sheet :is(._feat_compose_trigger__composeForm,.compose-form) :is(textarea,[contenteditable=true]):focus {outline:2px solid #1a73e8}
+.occ-sheet .compose-form__buttons-wrapper {background:light-dark(#edf2fa,#303b49);padding:6px;border-radius:4px}
+.occ-sheet .privacy-dropdown {box-shadow:0 0 0 1px #b7cce8;border-radius:4px}
+.occ-sheet ._comp_status_meta__meta {border-block-start:var(--occ-line)!important;display:flex;flex-wrap:wrap;gap:5px;background:transparent!important;color:var(--occ-secondary);font:var(--occ-type)}
+.occ-sheet ._comp_status_meta__list {flex-wrap:wrap}
+.occ-sheet ._comp_status_meta__list:first-child li:last-child {background:transparent!important;color:var(--occ-blue);border-radius:4px;padding:1px 5px}
+.occ-sheet ._comp_status_meta__list:first-child li:last-child::before {content:"공개 범위 · "}
+@media(min-width:901px) {
+  .occ-sheet article[data-occ-row] > ._comp_status__mainWrapper > ._comp_status__contentWrapper {grid-row:5;padding:var(--occ-cell-pad)}
+  .occ-sheet article[data-occ-row] > ._comp_status__mainWrapper > footer > ._comp_status_meta__meta {grid-area:6/3;padding:var(--occ-cell-pad);margin:0;min-width:0}
+  .occ-sheet article[data-variant=page]._comp_status__root {box-shadow:none!important}
+  .occ-sheet article[data-occ-row] > ._comp_status__mainWrapper::before,
+  .occ-sheet article[data-occ-row] > ._comp_status__mainWrapper::after {content:none!important}
+  .occ-sheet article[data-occ-row]::before {
+    position:static!important;mask:none!important;inset:auto!important;opacity:1!important;
+    width:auto!important;height:auto!important;transform:none!important;pointer-events:none
+  }
+  .occ-sheet article[data-occ-row]::after {mask:none!important}
+  .occ-sheet .notification-ungrouped:has(> article[data-occ-row])::after {content:none!important}
+  .occ-sheet article:is([data-variant=thread],[data-occ-recipient]) > ._comp_status__mainWrapper > ._comp_status__contentWrapper {border-left:0!important;padding-left:var(--occ-cell-x)}
+  .occ-sheet article[data-variant=thread]:not([data-occ-recipient]) > ._comp_status__mainWrapper > ._comp_status__contentWrapper:not([inert])::before {content:"↳ 답글";font:12px Arial;color:var(--occ-blue)}
+  .occ-sheet ._feat_status__thread {gap:0}
+  .occ-sheet main :is(._feat_status__thread,._feat_status__mainStatus) {
+    border-block:0!important;box-shadow:none!important
+  }
+  .occ-sheet main ._feat_status__thread:not(:has(~ ._feat_status__mainStatus)) > article[data-occ-row]:last-child,
+  .occ-sheet main ._feat_status__threadEnd {border-bottom:0!important}
+  .occ-sheet main ._feat_status__thread:has(+ ._feat_status__mainStatus) > article:last-child,
+  .occ-sheet main ._feat_status__mainStatus > article[data-occ-row] {
+    border-bottom:var(--occ-thread-line)!important
+  }
+}
+@media(max-width:900px){
+  #occ-tabs {padding-left:0}
+  .occ-sheet ._comp_status__actions [aria-pressed=true] {border-radius:6px}
+}

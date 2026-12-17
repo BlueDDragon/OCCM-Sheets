@@ -1,0 +1,224 @@
+html:not(.occ-sheet) .occ-reaction-count {display:none!important}
+
+/* Use the same tracks as the letter strip without moving native profile controls. */
+html.occ-sheet[data-occ-view=profile] #mastodon main {
+  --profile-cols:var(--occ-cols);
+  --profile-num:var(--occ-gutter);
+  --profile-type:var(--occ-type);
+  & [data-occ-heading=title]:has(> ._comp_column_header__leftButton:not(:empty)) {
+    grid-template-columns:var(--profile-cols)!important;
+    &::before {content:attr(data-occ-index)!important}
+    & > ._comp_column_header__leftButton {
+      grid-area:1/2!important;align-self:stretch;border-right:var(--occ-line);box-sizing:border-box
+    }
+    & > ._comp_column_header__title {grid-area:1/3!important;border-right:0!important}
+  }
+  & div:has(> [data-occ-profile=identity]) {padding:0;margin:0;border:0;background:none}
+  & [data-occ-profile] {
+    display:grid!important;grid-template-columns:var(--profile-cols)!important;
+    align-items:stretch;justify-content:normal;gap:0!important;order:0;box-sizing:border-box;
+    margin:0!important;padding:0!important;width:100%;max-width:none;min-width:0;min-height:var(--occ-row-min);
+    border:0;border-bottom:var(--occ-line);border-radius:0;background:transparent!important;
+    color:var(--occ-ink);font:var(--profile-type);text-align:left;overflow-wrap:anywhere;
+    &[data-occ-index]::before {
+      content:attr(data-occ-index);grid-area:1/1;display:grid;place-items:center;
+      width:auto!important;height:auto!important;align-self:stretch;justify-self:stretch;
+      background:none!important;mask:none;position:static;margin:0;padding:0;
+      border-right:var(--occ-line);color:var(--color-text-secondary);font:var(--profile-type)
+    }
+    & > * {min-width:0;box-sizing:border-box}
+  }
+  & :is([data-occ-profile=banner],[data-occ-profile=media]) {
+    grid-template-columns:var(--profile-num) minmax(0,1fr)!important;
+    column-gap:8px!important;align-items:center;color:var(--occ-blue);white-space:normal;
+    &::before {align-self:stretch}
+    &:hover {background:var(--occ-highlight)!important}
+  }
+  & ._comp_account_header__header:not([data-occ-closed]) {margin:0;max-height:240px}
+  & [data-occ-profile=identity] {
+    border:0;position:relative;
+    &::before {border-bottom:var(--occ-line)}
+    & > .occ-fold {
+      grid-area:1/2;align-self:stretch;justify-self:stretch;width:auto;white-space:normal;
+      padding:var(--occ-cell-pad);margin:0;text-align:left;color:var(--occ-blue);
+      border-right:var(--occ-line);border-bottom:var(--occ-line)
+    }
+    /* The picture and toggle share A. Extend the other cells across
+       both tracks so the preview never creates a gap before statistics. */
+    &:has(> ._comp_account_header__avatarWrapper:not([data-occ-closed])) {
+      &[data-occ-index]::before, & > ._comp_account_header__displayNameWrapper {grid-row:1/3}
+      & > .occ-fold {border-bottom:0}
+      & > ._comp_account_header__avatarWrapper {
+        grid-area:2/2;display:flex;align-items:start;align-self:stretch;justify-content:start;
+        position:static;transform:none;margin:0;width:100%;height:auto;overflow:visible;
+        padding:0 8px 6px;border:0;border-right:var(--occ-line);border-bottom:var(--occ-line);
+        & > a {display:block;width:min(100%,64px);aspect-ratio:1;height:auto}
+        & :is(.account__avatar,img) {
+          display:block;width:100%!important;height:100%!important;min-width:0;min-height:0;
+          margin:0;padding:0;border:0;border-radius:0;box-sizing:border-box;object-fit:contain
+        }
+      }
+    }
+    & > ._comp_account_header__displayNameWrapper {
+      align-items:stretch;
+      display:grid;grid-template-columns:subgrid;grid-area:1/3/2/-1;gap:0;border-bottom:var(--occ-line)
+    }
+    & ._comp_account_header__nameWrapper {
+      grid-column:1;min-width:0;padding:var(--occ-cell-pad);margin:0;border-right:var(--occ-line)
+    }
+    & ._comp_account_header__name, & h1 {margin:0;padding:0;font:inherit;font-weight:600;white-space:normal}
+    & ._comp_account_header__handleHelpButton {
+      display:block;margin:0;padding:0;border:0;background:none;font:inherit;color:var(--color-text-secondary);
+      white-space:normal;max-width:100%;overflow-wrap:anywhere
+    }
+    & ._comp_account_header__badges {margin:0;gap:5px;flex-wrap:wrap}
+    & ._comp_badge__badge {background:none;padding:0;border:0;color:var(--color-text-secondary)}
+    & ._comp_account_header__buttonsMobile {display:none!important}
+    & ._comp_account_header__buttonsDesktop {
+      display:flex!important;position:static;align-items:center;flex-wrap:wrap;grid-column:2/-1;
+      gap:0;padding:0;margin:0;min-width:0;transform:none;align-self:stretch
+    }
+    & :is(._comp_account_header__buttonsDesktop,._comp_account_header__handleHelpButton,._comp_account_header__badges) svg {display:none}
+    & ._comp_account_header__buttonsDesktop > :is(a,button) {
+      flex:0 1 auto;
+      &._comp_account_header__followButton:not(:has(._comp_button__label:not(:empty))):disabled {visibility:hidden}
+      display:inline-flex;align-items:center;gap:0;margin:0;padding:var(--occ-cell-pad);max-width:100%;
+      width:auto;height:auto;min-height:31px;min-width:0;aspect-ratio:auto;white-space:normal;
+      border:0;border-radius:0;box-shadow:none;background:none;color:var(--occ-blue);font:var(--profile-type);
+      & ._comp_button__label {font:inherit;white-space:normal;padding:0}
+      & .sr-only {
+        position:static!important;clip:auto!important;clip-path:none!important;white-space:normal!important;
+        width:auto!important;height:auto!important;margin:0!important;padding:0!important;overflow:visible!important
+      }
+      &::before,&::after {
+        position:static;inset:auto;width:auto;height:auto;transform:none;opacity:1;border:0;
+        background:none;pointer-events:none;box-shadow:none
+      }
+      &::before {content:"["}
+      &::after {content:"]"}
+      &:hover {background:var(--occ-highlight)}
+    }
+    & > :is([data-occ-profile=stats],[data-occ-profile=bio]) {grid-column:1/-1}
+  }
+  & [data-occ-profile=count] {
+    grid-template-columns:var(--profile-num) minmax(0,1fr)!important;
+    column-gap:8px!important;align-items:center;white-space:normal;
+    &::before {align-self:stretch}
+  }
+  & [data-occ-profile=familiar] {
+    grid-column:1/-1;
+    & > .occ-fold {
+      grid-area:1/2;align-self:stretch;width:100%;margin:0;padding:var(--occ-cell-pad);white-space:normal;
+      border-right:var(--occ-line);font:inherit;text-align:left;color:var(--occ-blue)
+    }
+    & > .avatar-group:not([data-occ-closed]) {grid-area:2/2;flex-wrap:wrap;padding:4px 8px}
+    & > span {
+      grid-area:1/3/2/-1;display:block;align-self:center;min-width:0;width:auto;max-width:none;
+      margin:0;padding:var(--occ-cell-pad);white-space:normal;overflow-wrap:anywhere;font:inherit;
+      color:var(--color-text-secondary);text-align:left;
+      & a {display:inline;white-space:normal;font:inherit;color:var(--occ-blue)}
+    }
+  }
+  & [data-occ-profile=stats] {
+    & > li {
+      display:flex;flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:4px;
+      padding:var(--occ-cell-pad)!important;margin:0;border:0;border-right:var(--occ-line);font:inherit;color:inherit;
+      & :is(button,strong,a) {font:inherit;margin:0;padding:0}
+      & :is(button,a) {color:var(--occ-blue)}
+    }
+    & > li:last-child {grid-column:5/-1;border-right:0}
+  }
+  & [data-occ-profile=bio] {
+    border:0;min-height:0;
+    &[data-occ-index]::before {border-bottom:var(--occ-line)}
+    &[data-occ-index]::after {
+      content:"소개";grid-area:1/2;padding:var(--occ-cell-pad);border-right:var(--occ-line);border-bottom:var(--occ-line)
+    }
+    & > ._comp_account_bio__bio {
+      grid-area:1/3/2/-1;margin:0;padding:var(--occ-cell-pad);font:inherit;color:inherit;border-bottom:var(--occ-line);
+      & p {margin:0}
+      & p + p {margin-top:4px}
+      &:empty {display:none}
+    }
+    & > ._comp_account_header__fieldList {grid-column:1/-1;display:block;padding:0;margin:0;border:0}
+    & a {color:var(--occ-blue)}
+  }
+  & [data-occ-profile=field] {
+    &::after, & svg {display:none}
+    & > :is(dt,dd) {
+      display:block;align-content:center;min-width:0;margin:0;padding:var(--occ-cell-pad);color:inherit;
+      font:inherit;white-space:normal;max-width:none;overflow-wrap:anywhere
+    }
+    & > dt {grid-area:1/2;border-right:var(--occ-line)}
+    & > dd {grid-area:1/3/2/-1}
+    & > dd :is(span,a) {max-width:none!important;white-space:normal;overflow-wrap:anywhere}
+  }
+  & [data-occ-profile=tabs] {
+    & > a {
+      display:flex;align-items:center;justify-content:start;height:auto;padding:var(--occ-cell-pad);
+      margin:0;background:none;border:0;border-right:var(--occ-line);font:inherit;color:inherit;
+      &:hover {background:var(--occ-highlight)}
+      &::after {display:none}
+    }
+  }
+  /* The native view-all action sits between feed articles. */
+  & [data-occ-profile=pinned] {
+    & > ._feat_account_timeline__pinnedViewAllButton {
+      grid-area:1/2;display:flex;align-items:center;justify-content:start;
+      gap:0;width:auto;height:auto;min-height:31px;margin:0;padding:var(--occ-cell-pad);
+      border:0;border-right:var(--occ-line);border-radius:0;box-shadow:none;
+      background:none;color:var(--occ-blue);font:var(--profile-type);text-align:left;
+      & > svg, &::before, &::after {display:none}
+      & ._comp_button__label {
+        display:block;min-width:0;white-space:normal;overflow-wrap:anywhere;
+        padding:0;font:inherit;color:inherit;
+        &::before {content:"["}
+        &::after {content:"]"}
+      }
+      &:hover {background:var(--occ-highlight)}
+      &:focus-visible {outline:2px solid var(--occ-blue);outline-offset:-2px}
+    }
+    @media(max-width:900px) {
+      & > ._feat_account_timeline__pinnedViewAllButton {grid-column:2/-1}
+    }
+  }
+  & [data-occ-profile=tags] {
+    &:not([data-occ-index]) {display:none!important}
+    &::after {content:"태그";grid-area:1/2;padding:var(--occ-cell-pad);border-right:var(--occ-line)}
+    & > div {grid-area:1/3/2/-1;display:flex;flex-wrap:wrap;gap:0}
+    & button {background:none;color:var(--occ-blue);border:0;border-radius:0;font:inherit;padding:var(--occ-cell-pad)}
+  }
+  & .account-gallery__container {padding:0;margin:0;gap:0}
+  @media(max-width:900px) {
+    --profile-num:34px;
+    --profile-cols:34px clamp(80px,25vw,130px) minmax(0,1fr);
+    & [data-occ-profile=identity] ._comp_account_header__buttonsDesktop {grid-column:1;grid-row:2}
+    & [data-occ-profile=count] {
+    grid-template-columns:var(--profile-num) minmax(0,1fr)!important;
+    column-gap:8px!important;align-items:center;white-space:normal;
+    &::before {align-self:stretch}
+  }
+  & [data-occ-profile=familiar] {
+    grid-column:1/-1;
+    & > .occ-fold {
+      grid-area:1/2;align-self:stretch;width:100%;margin:0;padding:var(--occ-cell-pad);white-space:normal;
+      border-right:var(--occ-line);font:inherit;text-align:left;color:var(--occ-blue)
+    }
+    & > .avatar-group:not([data-occ-closed]) {grid-area:2/2;flex-wrap:wrap;padding:4px 8px}
+    & > span {
+      grid-area:1/3/2/-1;display:block;align-self:center;min-width:0;width:auto;max-width:none;
+      margin:0;padding:var(--occ-cell-pad);white-space:normal;overflow-wrap:anywhere;font:inherit;
+      color:var(--color-text-secondary);text-align:left;
+      & a {display:inline;white-space:normal;font:inherit;color:var(--occ-blue)}
+    }
+  }
+  & [data-occ-profile=stats] {
+      &[data-occ-index]::before {grid-row:1/3}
+      & > li:nth-child(3) {grid-area:2/2}
+      & > li:last-child {grid-area:2/3}
+      & > li:nth-child(n+3) {border-top:var(--occ-line)}
+    }
+    & [data-occ-profile=tabs] {grid-template-columns:34px repeat(3,minmax(0,1fr))!important}
+  }
+}
+html.occ-sheet.occ-compact[data-occ-view=profile] #mastodon main [data-occ-profile=bio] {display:none!important}
