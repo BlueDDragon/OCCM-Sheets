@@ -298,6 +298,10 @@ html:not(.occ-sheet) #occ-tabs,#occ-compose[hidden] {display:none!important}
     border-bottom:var(--occ-thread-line)!important
   }
 }
+/* Keep the live region mounted for new replies without reserving an empty row. */
+html.occ-sheet #mastodon main .scrollable > ._feat_status__threadEnd + .column__alert:empty {
+  flex:none;height:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important
+}
 @media(max-width:900px){
   #occ-tabs {padding-left:0}
   .occ-sheet ._comp_status__actions [aria-pressed=true] {border-radius:6px}
