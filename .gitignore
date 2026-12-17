@@ -5,6 +5,7 @@
 /screenshots/
 /*.zip
 /*.png
+!/occm-sheets-00.png
 /*.jpg
 /*-comparison.html
 /*-measurements.html

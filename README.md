@@ -2,6 +2,8 @@
 
 [occm.cc](https://occm.cc/)를 스프레드시트 형태로 표시하는 Chrome 확장 프로그램입니다.
 
+![OCCM Sheets 적용 화면](occm-sheets-00.png)
+
 ## 릴리즈 요약
 
 ### v1.1.1 (최신) · [ZIP 다운로드](releases/OCCM-Sheets-1.1.1.zip)
