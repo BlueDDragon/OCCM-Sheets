@@ -81,7 +81,6 @@ html.occ-sheet[data-occ-view=profile] #mastodon main {
     & :is(._comp_account_header__buttonsDesktop,._comp_account_header__handleHelpButton,._comp_account_header__badges) svg {display:none}
     & ._comp_account_header__buttonsDesktop > :is(a,button) {
       flex:0 1 auto;
-      &._comp_account_header__followButton:not(:has(._comp_button__label:not(:empty))):disabled {visibility:hidden}
       display:inline-flex;align-items:center;gap:0;margin:0;padding:var(--occ-cell-pad);max-width:100%;
       width:auto;height:auto;min-height:31px;min-width:0;aspect-ratio:auto;white-space:normal;
       border:0;border-radius:0;box-shadow:none;background:none;color:var(--occ-blue);font:var(--profile-type);
@@ -125,6 +124,13 @@ html.occ-sheet[data-occ-view=profile] #mastodon main {
       padding:var(--occ-cell-pad)!important;margin:0;border:0;border-right:var(--occ-line);font:inherit;color:inherit;
       & :is(button,strong,a) {font:inherit;margin:0;padding:0}
       & :is(button,a) {color:var(--occ-blue)}
+      & button:has(> time) {
+        display:inline-flex;align-items:center;gap:0;background:none;border:0;border-radius:0;
+        &::before {content:"["}
+        &::after {content:"]"}
+        & time {font:inherit;color:inherit}
+        &:hover {text-decoration:underline}
+      }
     }
     & > li:last-child {grid-column:5/-1;border-right:0}
   }

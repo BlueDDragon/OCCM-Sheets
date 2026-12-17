@@ -9,8 +9,8 @@ module.exports=async p=>{
       <div class="_comp_account_header__avatarWrapper"><a href="#photo"><span class="account__avatar"><img></span></a></div>
       <div class="_comp_account_header__displayNameWrapper"><div class="_comp_account_header__nameWrapper">
         <h1>계정</h1><button class="_comp_account_header__handleHelpButton">@example@occm.cc</button></div>
-        <div class="_comp_account_header__buttonsDesktop"><button><span class="_comp_button__label">팔로우</span></button></div></div>
-      <ul class="_comp_account_header__numberFields"><li>팔로워 <a>123</a></li><li>팔로잉 45</li><li>게시물 30</li><li>가입 2022년</li></ul>
+        <div class="_comp_account_header__buttonsDesktop"><button class="_comp_account_header__followButton"><span class="_comp_button__label">팔로우</span></button></div></div>
+      <ul class="_comp_account_header__numberFields"><li>팔로워 <a>123</a></li><li>팔로잉 45</li><li>게시물 30</li><li>가입 <span><button type="button"><time datetime="2022-11-29">2022년</time></button></span></li></ul>
       <div class="_comp_account_header__bioButtonsWrapper"><div class="_comp_account_bio__bio"><p>한 줄</p><p>두 줄</p></div>
         <dl class="_comp_account_header__fieldList"><div class="_comp_account_header__fieldItem"><dt>주소</dt><dd><a href="#">${'example'.repeat(20)}</a></dd></div></dl></div>
     </div></div>
@@ -19,6 +19,11 @@ module.exports=async p=>{
     <div class="_feat_account_timeline__tagsWrapper"><div><button>#태그</button></div></div></div>`));
   await p.addStyleTag({content:'._comp_account_header__avatarWrapper .account__avatar{width:133.5px!important;height:133.5px!important;border-radius:50%}'});
   await p.waitForSelector('article[data-occ-row="10"]');
+  const year=p.locator('[data-occ-profile=stats] button:has(time)');
+  assert.deepEqual(await year.evaluate(b=>[getComputedStyle(b,'::before').content,b.innerText,
+    getComputedStyle(b,'::after').content]),['"["','2022년','"]"']);
+  assert.equal(await p.locator('._comp_account_header__handleHelpButton').evaluate(b=>getComputedStyle(b,'::before').content),'none');
+  await require('./relationship-button.cjs')(p.locator('._comp_account_header__followButton'));
   // OCCM supplies ordinary text, including nested translated labels, not just emoji images.
   await p.evaluate(()=>{
     document.querySelector('main ._comp_column_header__title').innerHTML='<bdi>계정🌙</bdi>';

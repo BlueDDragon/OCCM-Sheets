@@ -37,7 +37,14 @@ async function search(p){
   await menu.locator('mark').first().evaluate(el=>el.firstChild.data='👩🏽‍💻');
   await p.waitForSelector('mark .occ-fold[title="👩🏽‍💻"]');
   await folded(menu,3);
-  await menu.locator('button.icon-button').click();
+  const remove=menu.locator('button.icon-button');
+  assert.deepEqual(await remove.evaluate(b=>[getComputedStyle(b,'::before').content,b.innerText,
+    getComputedStyle(b,'::after').content]),['"["','삭제','"]"']);
+  await remove.evaluate(b=>{b.setAttribute('aria-label','최근 검색 기록 삭제');b.innerHTML='<svg></svg>'});
+  await remove.locator('svg').waitFor({state:'hidden'});
+  assert.equal(await remove.evaluate(b=>getComputedStyle(b,'::before').content),'"[삭제"');
+  assert.equal(await suggestions.first().getAttribute('data-occ-body-button'),null);
+  await remove.click();
   await folded(menu,2);
   await suggestions.first().click({position:{x:10,y:10}});
   assert.equal(await menu.getAttribute('data-selected'),'yes');

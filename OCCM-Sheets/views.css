@@ -181,6 +181,9 @@ html.occ-sheet #mastodon main ._comp_column_header__root:has(#occ-find) {
   border-right:var(--occ-line);font:var(--occ-type);min-width:0;overflow-wrap:anywhere
 }
 .occ-sheet main [data-occ-heading=unread] > :not(:first-child) {grid-column:3;justify-self:start}
+html.occ-sheet #mastodon main [data-occ-heading=unread] button[data-occ-body-button] {
+  align-self:center;padding:var(--occ-cell-pad)!important;box-sizing:border-box
+}
 @media(max-width:900px) {
   .occ-sheet main [data-occ-heading=unread] {grid-template-columns:34px minmax(105px,auto) 1fr!important}
 }
@@ -235,6 +238,9 @@ html.occ-sheet #mastodon main ._comp_column_header__root:has(#occ-find) {
     text-align:center;font:var(--occ-type);color:var(--color-text-secondary)
   }
   .occ-sheet .notification-group__actions {grid-area:1/5/-1/-1;border:0;align-self:start;z-index:2}
+  .occ-sheet .notification-group__main__header__wrapper > .notification-group__actions {
+    padding:0;max-width:100%;min-width:0
+  }
   .occ-sheet .notification-group__main > ._comp_card__root:has(> ._comp_status_quote__body) {
     grid-column:2;border:0!important;background:transparent!important;padding:0 var(--occ-cell-x) var(--occ-cell-y)!important;
     border-radius:0!important;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;min-height:min-content;height:auto!important
@@ -385,7 +391,6 @@ html.occ-sheet:is([data-occ-view=explore],[data-occ-view=search],[data-occ-view=
         &::before {content:none}
       }
       & ._comp_account_list_item__button > :is(button,a) {align-self:center}
-      & ._comp_account_list_item__button > button:disabled:has(._comp_button__label:empty) {visibility:hidden}
     }
     & :is(.account__details,.display-name__account,.trends__item__name > strong) {color:var(--color-text-secondary)}
     /* The statistic consists of text, a strong count and more text. Keep

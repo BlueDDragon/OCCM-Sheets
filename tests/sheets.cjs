@@ -503,7 +503,17 @@ const path = require('node:path');
     assert.deepEqual(await buttons.allTextContents(),['[배너]','[프로필]','[이모지]','[이모지]','[이미지 3장]','[링크 카드]','[첨부파일 2개]','[동영상]','[오디오]','[이미지]','[첨부 미리보기]']);
     assert.equal(await p.locator('main a .occ-fold,main button .occ-fold').count(),0);
     assert.equal(await p.innerText('.occ-source'),'example.org');
-    assert(await p.isVisible('.dm-message-compose__media-preview button:not(.occ-fold)'));
+    const dmRemove=p.locator('.dm-message-compose__media-preview button:not(.occ-fold)');
+    assert.deepEqual(await dmRemove.evaluate(b=>[getComputedStyle(b,'::before').content,b.innerText,
+      getComputedStyle(b,'::after').content]),['"["','삭제','"]"']);
+    await dmRemove.evaluate(b=>{
+      b.title='첨부파일 제거';
+      b.innerHTML='<svg></svg>';
+      b.onclick=()=>b.dataset.clicked='yes';
+    });
+    assert.equal(await dmRemove.evaluate(b=>getComputedStyle(b,'::before').content),'"[삭제"');
+    await dmRemove.click();
+    assert.equal(await dmRemove.getAttribute('data-clicked'),'yes');
     assert(!await p.isVisible('.dm-message-compose__media-preview img'));
     await p.locator('[data-kind=images]').first().press('Space');
     assert(await p.isVisible('.media-gallery'));
@@ -892,7 +902,10 @@ const path = require('node:path');
         <div class="notification-group notification-group--favourite" role="button">
           <div class="notification-group__main" style="container-type:inline-size;overflow:hidden">
             <div class="notification-group__main__header">
-              <div class="notification-group__main__header__wrapper"><div class="avatar-group"><img></div></div>
+              <div class="notification-group__main__header__wrapper"><div class="avatar-group"><img></div>
+                <div class="notification-group__actions"><button class="_comp_button__base _comp_button__solid" style="background:blue;padding:8px;height:32px">
+                  <span class="_comp_button__label"><div class="loading-indicator" role="progressbar" aria-busy="true" aria-label="불러오는 중..."><svg width="50" height="50"></svg></div></span></button></div>
+              </div>
               <h2 class="notification-group__main__header__label"><span>테스트</span><time>오후 4시</time></h2>
             </div>
             <div class="_comp_card__root"><div class="_comp_status_quote__body">본문</div></div>
@@ -908,8 +921,47 @@ const path = require('node:path');
     });
     await p.waitForSelector('article[data-occ-row="5"]');
     assert.equal(await p.locator('[data-occ-heading=unread]').getAttribute('data-occ-index'),'3');
+    const unreadBar=p.locator('[data-occ-heading=unread]');
+    await unreadBar.evaluate(bar=>{
+      bar.firstElementChild.textContent='읽지 않음 3개';
+      const button=document.createElement('button');
+      button.innerHTML='<span class="_comp_button__label">모두 읽음으로 표시</span>';
+      button.style.cssText='background:blue;border:1px solid;height:32px';
+      button.onclick=()=>{
+        bar.firstElementChild.textContent='읽지 않음 0개';
+        button.remove();
+      };
+      bar.append(button);
+    });
+    const markRead=unreadBar.locator('button');
+    assert.deepEqual(await markRead.evaluate(b=>[
+      getComputedStyle(b,'::before').content,b.innerText,getComputedStyle(b,'::after').content,
+      getComputedStyle(b).backgroundColor,getComputedStyle(b).borderTopWidth,
+      b.getBoundingClientRect().left>=b.previousElementSibling.getBoundingClientRect().right
+    ]),['"["','모두 읽음으로 표시','"]"','rgba(0, 0, 0, 0)','0px',true]);
+    await markRead.click();
+    assert.equal(await unreadBar.innerText(),'읽지 않음 0개');
     assert.equal(await p.locator('.notification-group').getAttribute('data-occ-index'),'4');
     await p.waitForSelector('.notification-ungrouped header .occ-fold');
+    const followAction=p.locator('.notification-group__actions button');
+    const buttonHeight=()=>followAction.evaluate(el=>el.getBoundingClientRect().height);
+    const loadingHeight=await buttonHeight();
+    assert(await followAction.isHidden(),'Notification spinner must not flash a solid button');
+    assert(loadingHeight>0);
+    await followAction.evaluate(el=>{
+      el.classList.replace('_comp_button__solid','_comp_button__tonal');
+      el.firstElementChild.textContent='언팔로우';
+    });
+    await followAction.waitFor({state:'visible'});
+    assert(Math.abs(await buttonHeight()-loadingHeight)<0.5,'Follow button height changed after loading');
+    const actionStyle=()=>followAction.evaluate(el=>[
+      getComputedStyle(el,'::before').content,el.textContent.trim(),getComputedStyle(el,'::after').content,
+      getComputedStyle(el).backgroundColor,getComputedStyle(el).padding
+    ]);
+    assert.deepEqual(await actionStyle(),['"["','언팔로우','"]"','rgba(0, 0, 0, 0)','0px']);
+    await followAction.evaluate(el=>el.onclick=()=>el.firstElementChild.textContent='팔로우');
+    await followAction.click();
+    assert.deepEqual(await actionStyle(),['"["','팔로우','"]"','rgba(0, 0, 0, 0)','0px']);
     assert(await p.isVisible('._comp_status_quote__body'));
     const checkGrid=async()=>{
       await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));

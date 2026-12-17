@@ -21,6 +21,7 @@ module.exports=async(p,go)=>{
     await edit.evaluate(el=>el.innerHTML='<a class="_comp_button__base" href="#edit"><span class="_comp_button__label">수정</span></a>');
     assert.deepEqual(await edit.locator('a').evaluate(a=>[getComputedStyle(a,'::before').content,getComputedStyle(a,'::after').content]),['"["','"]"']);
     const first=p.locator('[data-occ-result][data-occ-index="3"]');
+    await require('./relationship-button.cjs')(first.locator('._comp_account_list_item__button button'));
     for(const width of [1440,360]){
       await p.setViewportSize({width,height:900});
       const checks=await first.evaluate(row=>{

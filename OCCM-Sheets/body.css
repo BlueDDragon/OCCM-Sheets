@@ -1,5 +1,20 @@
-/* Post body only. Keep the sheet toolbar, author and reaction columns independent. */
-html.occ-sheet #mastodon main :is(article[data-occ-row],.notification-group) {
+/* OCCM can insert a spinner before the relationship label, even on enabled buttons. */
+html.occ-sheet #mastodon main :is(.notification-group__actions button,
+  button._comp_account_header__followButton,.account__relationship > button,
+  ._comp_account_list_item__button > button):not(._comp_button__iconOnly) {
+  &:is(:has(.loading-indicator),[aria-busy=true],:has(._comp_button__label:empty),:empty:not([aria-label],[title])) {
+    visibility:hidden!important;pointer-events:none!important;
+    & .loading-indicator {display:none!important}
+  }
+}
+
+/* Shared text actions for posts, notification groups and the unread row. */
+html.occ-sheet #mastodon main :is(article[data-occ-row],.notification-group,[data-occ-heading=unread],
+  .search__popout__menu__item,.dm-message-compose__media-preview) {
+  & .notification-group__actions button:has(.loading-indicator) {
+    font:var(--occ-type)!important;height:1lh!important;min-height:0!important;
+    padding:0!important;border:0!important;overflow:hidden!important
+  }
 
   & :where([data-occ-body-button],._comp_status_prepend__badge,
     ._comp_status_image__imageAltBadge,.media-gallery__alt__label,
@@ -40,6 +55,9 @@ html.occ-sheet #mastodon main :is(article[data-occ-row],.notification-group) {
     &::before {content:"["}
     &::after {content:"]"}
     &[data-occ-icon-text]::before {content:"[" attr(data-occ-icon-text)}
+  }
+  &:is(.search__popout__menu__item,.dm-message-compose__media-preview) button[data-occ-body-button] {
+    position:static!important;transform:none!important;flex:none;align-self:center;white-space:nowrap;
   }
   & > ._comp_status_prepend__root:has(> ._comp_status_prepend__replyIcon) > a {
     color:var(--occ-blue)!important

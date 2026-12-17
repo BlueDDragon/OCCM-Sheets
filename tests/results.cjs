@@ -17,6 +17,8 @@ module.exports=async p=>{
       </div></article></div>`;
   });
   await main.locator('.trends__item[data-occ-index="6"]').waitFor({state:'visible',timeout:3000});
+  await require('./relationship-button.cjs')(main.locator('.account__relationship button:last-child'));
+  assert(await main.locator('.account__relationship ._comp_button__iconOnly').isVisible());
   const checks=await main.evaluate(el=>{
     const box=s=>el.querySelector(s).getBoundingClientRect();
     const follow=el.querySelector('.account__relationship button:last-child');

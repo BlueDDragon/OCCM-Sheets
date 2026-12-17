@@ -1012,15 +1012,19 @@
   // Keep the original buttons and their accessible labels. Some hashtag links
   // are buttons too, and the same container also holds an expansion action.
   const bodyButton='button:not(.occ-fold,[data-status-action]),.poll__link';
-  const bodyScope='._comp_status__mainWrapper,._comp_status_quote__body,._comp_status_quote__spoiler,._comp_status_quote__error';
+  const bodyScope='._comp_status__mainWrapper,._comp_status_quote__body,._comp_status_quote__spoiler,._comp_status_quote__error,.notification-group__actions,.dm-message-compose__media-preview,'+unread;
+  const searchDelete='.search__popout__menu__item button.icon-button';
   function markBodyButton(button) {
-    if (!button.closest(bodyScope) || button.closest('._comp_status__actions,._comp_status_header__root,.video-player,.audio-player,[role=toolbar],.dropdown-menu,._comp_menu__card,[role=menu]')) return;
+    const recent=button.matches(searchDelete);
+    if (!recent && (!button.closest(bodyScope) || button.closest('._comp_status__actions,._comp_status_header__root,.video-player,.audio-player,[role=toolbar],.dropdown-menu,._comp_menu__card,[role=menu]'))) return;
     const hidden=button.querySelector('.sr-only');
     const text=button.textContent.trim();
     const tag=button.matches('._comp_status_handled_link__hashtag') ||
       (button.closest('._comp_status__hashtags') && text.startsWith('#'));
     const iconOnly=!text || (hidden && hidden.textContent.trim()===text);
-    const label=iconOnly && (button.getAttribute('aria-label') || button.title || text).trim();
+    let label=iconOnly && (button.getAttribute('aria-label') || button.title || text).trim();
+    if (iconOnly && (recent ||
+        (button.closest('.dm-message-compose__media-preview') && /삭제|제거|remove|delete/i.test(label+' '+button.className)))) label='삭제';
     if (label) button.dataset.occIconText=label;
     else delete button.dataset.occIconText;
     if (tag) button.dataset.occBodyButton='link';
