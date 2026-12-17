@@ -231,6 +231,21 @@ html.occ-sheet #mastodon main .dm-shell {
   }
   & .dm-message-compose {
     border-top:var(--occ-line);padding:0;flex:none;
+    & .dm-message-compose__media-preview:not([hidden]) {
+      display:flex;align-items:flex-start;gap:4px;flex-wrap:wrap;padding:var(--occ-cell-pad);
+      /* Only the thumbnail is 80px square. Keep both controls above it. */
+      & > .dm-message-compose__media-item {
+        display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+        gap:4px var(--occ-cell-x);width:max-content;max-width:100%;height:auto;
+        overflow:visible;border-radius:0;box-sizing:border-box;
+        & > .occ-fold {
+          grid-area:1/1;min-width:0;margin:0;padding:0;text-align:start;
+          white-space:normal;overflow-wrap:anywhere
+        }
+        & > .dm-message-compose__media-remove {grid-area:1/2;align-self:center}
+        & > img {grid-area:2/1/3/-1;width:80px;height:80px;max-width:100%;object-fit:contain}
+      }
+    }
     & .dm-message-compose__input-row {
       display:grid;grid-template-columns:calc(var(--dm-num) + var(--dm-avatar)) minmax(0,1fr) var(--dm-time);
       gap:0;padding:0;align-items:stretch
@@ -245,7 +260,7 @@ html.occ-sheet #mastodon main .dm-shell {
       color:var(--occ-ink);font:inherit;resize:none;outline:0;
       &:focus {outline:2px solid var(--occ-blue);outline-offset:-2px}
     }
-    & :is(.dm-message-compose__btn,.dm-message-compose__send) {
+    & :is(.dm-message-compose__btn,.dm-message-compose__send):not([data-occ-body-button]) {
       display:flex;align-items:center;justify-content:center;align-self:stretch;
       min-width:0;width:auto;height:auto;padding:4px 2px;margin:0;border:0;border-radius:0;
       font:inherit;color:var(--occ-blue);background:transparent;overflow-wrap:anywhere;

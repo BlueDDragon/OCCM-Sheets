@@ -22,6 +22,10 @@ async function checkDM(p){
     .dm-shell--room-open .dm-shell__list,.dm-shell:not(.dm-shell--room-open) .dm-shell__thread {display:none}
     @container dm-page (width>=800px){.dm-shell--room-open .dm-shell__list,.dm-shell:not(.dm-shell--room-open) .dm-shell__thread{display:flex}}
     .dm-message-compose{flex:none}.dm-message-item__bubble-wrapper,.dm-message-item__meta,.dm-chat-room-item__bottom{display:flex;flex-direction:column}
+    .dm-message-compose__media-preview{display:flex;overflow:auto}
+    .dm-message-compose__media-item{position:relative;width:80px;height:80px;overflow:hidden;border-radius:8px;flex:none}
+    .dm-message-compose__media-item img{width:100%;height:100%;object-fit:cover}
+    .dm-message-compose__media-remove{position:absolute;top:4px;right:4px}
     .dm-shell .sr-only{position:absolute;width:1px;height:1px;overflow:hidden}
     main:has(.dm-page){margin:0 var(--occ-aside) 0 var(--occ-nav);width:auto!important}
   `});
@@ -42,6 +46,48 @@ async function checkDM(p){
   for (const width of [1440,360]){
     await p.setViewportSize({width,height:width===360?680:900});
     await p.waitForSelector('html[data-occ-dm='+(width===360?'thread':'both')+']');
+    const compose=p.locator('.dm-message-compose');
+    await compose.evaluate(el=>{
+      el.insertAdjacentHTML('afterbegin',`<div class="dm-message-compose__media-preview">
+        <div class="dm-message-compose__media-item">
+          <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==">
+          <button type="button" class="dm-message-compose__media-remove" title="이미지 제거"><svg></svg></button>
+        </div></div>`);
+      el.querySelector('.dm-message-compose__media-remove').onclick=e=>e.currentTarget.closest('.dm-message-compose__media-preview').remove();
+    });
+    const preview=compose.locator('.dm-message-compose__media-preview');
+    const toggle=preview.locator('.occ-fold'),remove=preview.locator('.dm-message-compose__media-remove');
+    await toggle.waitFor();
+    for(const open of [false,true,false,true]){
+      if(await toggle.getAttribute('aria-expanded')!==String(open))await toggle.click();
+      assert.equal(await toggle.innerText(),open?'[첨부 미리보기 접기]':'[첨부 미리보기]');
+      assert.equal(await preview.locator('img').isVisible(),open);
+      const errors=await preview.evaluate(area=>{
+        const item=area.querySelector('.dm-message-compose__media-item');
+        const del=item.querySelector('.dm-message-compose__media-remove');
+        const problems=[];
+        if(getComputedStyle(del,'::before').content!=='"[삭제"' || getComputedStyle(del,'::after').content!=='"]"')problems.push('delete label');
+        const boxes=[];
+        for(const el of item.children){
+          const r=el.getBoundingClientRect();
+          if(!r.width)continue;
+          const name=el.className||el.tagName;
+          if(el.scrollWidth>el.clientWidth+1)problems.push(name+' text clipped');
+          for(const parent of [item,area]){
+            const p=parent.getBoundingClientRect();
+            if(r.left<p.left-0.5||r.right>p.right+0.5||r.top<p.top-0.5||r.bottom>p.bottom+0.5)problems.push(name+' outside '+parent.className);
+          }
+          if(el.matches('button')&&!el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)))problems.push(name+' blocked');
+          if(boxes.some(b=>r.left<b.right&&r.right>b.left&&r.top<b.bottom&&r.bottom>b.top))problems.push(name+' overlaps');
+          boxes.push(r);
+        }
+        return problems;
+      });
+      assert.deepEqual(errors,[],`DM preview ${width}px open=${open}: ${errors.join(', ')}`);
+    }
+    await remove.click();
+    assert.equal(await preview.count(),0);
+    assert(await compose.locator('textarea').isVisible());
     const result=await p.evaluate(()=>{
       const box=s=>document.querySelector(s).getBoundingClientRect();
       const errors=[];
