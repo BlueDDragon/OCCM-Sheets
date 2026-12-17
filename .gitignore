@@ -1,0 +1,16 @@
+# Local reference projects, design comparisons and release artifacts
+/Xpreadsheets/
+/sheet-screen-comparison/
+/releases/archive/
+/screenshots/
+/*.zip
+/*.png
+/*.jpg
+/*-comparison.html
+/*-measurements.html
+/OCCM-Sheets-*.md
+
+node_modules/
+.DS_Store
+.env
+.env.*
