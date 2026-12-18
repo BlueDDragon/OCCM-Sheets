@@ -36,9 +36,10 @@ module.exports=async(p,go)=>{
       assert(checks.every(Boolean),route+' '+width+' '+JSON.stringify(checks));
     }
     await p.setViewportSize(original);
-    await require('./account-emoji.cjs')(p,first);
     await p.locator('main .item-list').evaluate((list,html)=>list.insertAdjacentHTML('beforeend',html),card);
     await p.waitForSelector('[data-occ-result][data-occ-index="5"]');
+    await require('./account-links.cjs')(p,route);
+    await require('./account-emoji.cjs')(p,first);
   }
   console.log('Follower and following rows, actions and dynamic loading passed');
 };

@@ -366,6 +366,9 @@ html.occ-sheet:is([data-occ-view=explore],[data-occ-view=search],[data-occ-view=
         box-sizing:border-box;font:inherit;color:inherit
       }
       & ._comp_lockup__main {
+        /* The outer wrapper uses display:contents. Contain the native
+           title link's absolute ::before within this name and handle cell. */
+        position:relative;
         grid-row:1;align-self:stretch;display:flex;flex-direction:column;gap:0;justify-content:center;
         & :is(h3,a,._comp_lockup__subtitle,._comp_account_list_item__handle,._comp_account_list_item__displayName) {
           font:inherit;white-space:normal;overflow-wrap:anywhere;margin:0;max-width:100%;color:inherit

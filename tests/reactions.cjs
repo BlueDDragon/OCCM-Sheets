@@ -31,10 +31,11 @@ module.exports=async(p,go)=>{
       await toggle.click();
     }
     await p.setViewportSize(original);
-    await require('./account-emoji.cjs')(p,first);
     await p.locator('main .item-list').evaluate((list,html)=>list.insertAdjacentHTML('beforeend',html),row);
     await p.waitForSelector('main [data-occ-result][data-occ-index="4"]');
     assert.equal(await count.innerText(),'표시된 계정 2개');
+    await require('./account-links.cjs')(p,route);
+    await require('./account-emoji.cjs')(p,first);
     await p.click('#occ-mode');
     assert(await count.isHidden());
     await p.click('#occ-mode');
