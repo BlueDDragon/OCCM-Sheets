@@ -545,6 +545,7 @@ const path = require('node:path');
     await p.click('#occ-collapse');
     assert.equal(await grid.locator('canvas:visible').count(),0);
     console.log('Media labels, grouping, controls, CW, late backgrounds, portals and restore passed');
+    await require('./thread-author.cjs')(p);
     await p.locator('main').evaluate(main=>{
       const badge='<div class="_comp_status_prepend__badge" style="position:absolute;width:20px"><span>비공개 답글</span></div>';
       main.innerHTML=[badge,'<div class="_comp_status_prepend__root">'+badge.replace('답글','메시지')+'<a>답글 대상</a></div>'].map(label=>

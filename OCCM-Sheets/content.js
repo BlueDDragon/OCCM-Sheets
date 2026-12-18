@@ -890,7 +890,7 @@
   function postKey(row) {
     return row?.dataset.id || row?.querySelector('._comp_status_header__date[href]')?.href;
   }
-  const cellSelectors={A:'._comp_status_header__nameLink',B:'._comp_status__contentWrapper',C:'._comp_status_header__date'};
+  const cellSelectors={A:'._comp_status_header__nameLink:not([data-occ-to]),[data-occ-author]',B:'._comp_status__contentWrapper',C:'._comp_status_header__date'};
   function restoreSelection(row) {
     if (!selection || selected || selection.key!==postKey(row)) return;
     const cell=row.querySelector(selection.selector);
@@ -930,7 +930,7 @@
   app.addEventListener('click',e=>{
     if (!state.enabled) return;
     const row = e.target.closest(feed);
-    const cell = e.target.closest('._comp_status_header__nameLink,._comp_status_header__date,._comp_status__contentWrapper,[data-status-action]');
+    const cell = e.target.closest(cellSelectors.A+',._comp_status_header__date,._comp_status__contentWrapper,[data-status-action]');
     if (!row?.dataset.occRow || !cell || root.dataset.occView==='dm' || cell.closest('.dm-message-item')) return;
     const letter = letters[cell.dataset.statusAction] || (cell.matches('a') ? (cell.querySelector('time')?'C':'A') : 'B');
     if (letter==='B' && (protectedContent(cell) || e.target.closest('button') || cell.querySelector('[aria-expanded=false]:not(.occ-fold)'))) {
@@ -1042,16 +1042,37 @@
     node.querySelectorAll(bodyButton).forEach(markBodyButton);
   }
   scanBodyButtons(app);
+  const accountMenuLink='a._feat_navigation_panel_account_menu_items__accountLink';
   function markRecipient(row) {
     const name=row.querySelector(':scope > header ._comp_status_header__name');
     const main=row.querySelector(':scope > ._comp_status__mainWrapper');
     if (!main) return;
-    // Read only the loose text between author and date, never the display name.
+    // In "You to <recipient>" the name link belongs to the recipient.
+    // Use the existing handle anchor so OCCM keeps routing and hover cards.
+    const link=name?.querySelector('a._comp_status_header__nameLink');
+    const handle=row.querySelector(':scope > header ._comp_status_header__handle a');
+    const avatar=row.querySelector(':scope > header ._comp_status_header__avatar');
     const text=name ? [...name.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE)
       .map(n=>n.textContent).join('').trim() : '';
-    const match=text.match(/^→\s*(팔로워|나)(?:\s*외\s*([\d,]+)\s*명)?$/);
-    row.toggleAttribute('data-occ-recipient',!!match);
-    if (match) main.dataset.occRecipientLabel='→ '+match[1]+(match[2]?' 외 '+match[2]+'명':'');
+    const direct=handle?.href && link?.href && link.href!==handle.href &&
+      (handle.hasAttribute('data-main-account-link') || avatar?.href===handle.href) &&
+      !link.hasAttribute('data-main-account-link');
+    let label='';
+    if (direct) {
+      const own=[...app.querySelectorAll(accountMenuLink)]
+        .find(a=>a.href===handle.href);
+      handle.dataset.occAuthor=own?.textContent.trim() || handle.textContent.trim() || handle.title;
+      const count=text.match(/(?:\+|외)\s*([\d,]+)\s*(?:others?|명)/i);
+      link.dataset.occTo=count?' 외 '+count[1]+'명':'';
+      label='→ '+(link.textContent.trim() || link.title)+link.dataset.occTo;
+    } else {
+      if (handle) delete handle.dataset.occAuthor;
+      if (link) delete link.dataset.occTo;
+      const match=text.match(/^→\s*(팔로워|나)(?:\s*외\s*([\d,]+)\s*명)?$/);
+      if (match) label='→ '+match[1]+(match[2]?' 외 '+match[2]+'명':'');
+    }
+    row.toggleAttribute('data-occ-recipient',!!label);
+    if (label) main.dataset.occRecipientLabel=label;
     else delete main.dataset.occRecipientLabel;
   }
   // Reaction pages have account rows but no follower-style count heading.
@@ -1259,13 +1280,14 @@
       if (control) markBodyButton(control);
       const title=target.closest(heading);
       if (title) labelTitleControls(title);
-      if (target.matches(feed) || target.matches('._comp_status_header__name,._comp_status_header__root,._comp_status_header__accountWrapper')) {
+      if (target.matches(feed) || target.closest('header._comp_status_header__root,._comp_status_header__name,._comp_status_header__accountWrapper')) {
         const row=target.closest(feed);
         if (row) markRecipient(row);
       }
       if (target.matches(noticeParts) && target.matches(noticeRow)) rowsDirty=dirty=true;
       // Native labels can arrive as text or title/aria-label after the links.
       if (target.closest('nav')) dirty=true;
+      if (target.closest(accountMenuLink)) rowsDirty=dirty=true;
       if (change.type==='characterData') continue;
       if (change.type==='attributes') {
         if (change.attributeName==='data-id' && selection) rowsDirty=dirty=true;
@@ -1286,7 +1308,8 @@
       }
       for (const node of [...change.addedNodes,...change.removedNodes]) {
         if (node.nodeType!==1 || node.classList.contains('occ-fold')) continue;
-        if (node.matches(rowParts) || node.querySelector(rowParts)) rowsDirty=dirty=true;
+        if (node.matches(rowParts) || node.querySelector(rowParts) ||
+            node.matches(accountMenuLink) || node.querySelector(accountMenuLink)) rowsDirty=dirty=true;
         if (!dirty && (node.matches(navigation) || node.querySelector(navigation))) dirty=true;
       }
     }
@@ -1296,7 +1319,7 @@
     if (rowsDirty || path!==location.pathname) queueMicrotask(()=>{scheduled=false;refresh(false)});
     else requestAnimationFrame(()=>{scheduled=false;refresh(false)});
 
-   }).observe(app,{childList:true,subtree:true,attributes:true,characterData:true,attributeFilter:['inert','aria-hidden','aria-label','title','hidden','data-id']});
+   }).observe(app,{childList:true,subtree:true,attributes:true,characterData:true,attributeFilter:['inert','aria-hidden','aria-label','title','hidden','data-id','href','data-main-account-link']});
   render();
   refresh();
   root.classList.add('occ-ready');

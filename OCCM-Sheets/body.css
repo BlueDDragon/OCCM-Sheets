@@ -16,7 +16,7 @@ html.occ-sheet #mastodon main :is(article[data-occ-row],.notification-group,[dat
     padding:0!important;border:0!important;overflow:hidden!important
   }
 
-  & :where([data-occ-body-button],._comp_status_prepend__badge,
+  & :where([data-occ-body-button],._comp_status_prepend__badge,._comp_status_meta__editedBadge,
     ._comp_status_image__imageAltBadge,.media-gallery__alt__label,
     ._comp_status__mainWrapper .occ-fold,._comp_status_quote__body .occ-fold,
     ._comp_status__mainWrapper a:not(.media-gallery__item-thumbnail,.status-card,._comp_card__root),
@@ -62,9 +62,13 @@ html.occ-sheet #mastodon main :is(article[data-occ-row],.notification-group,[dat
   & > ._comp_status_prepend__root:has(> ._comp_status_prepend__replyIcon) > a {
     color:var(--occ-blue)!important
   }
-  & ._comp_status_prepend__badge {
+  & :is(._comp_status_prepend__badge,._comp_status_meta__editedBadge) {
     color:var(--occ-secondary)!important;align-items:baseline!important;
     & > svg {display:none!important}
+  }
+  & ._comp_status_meta__editedBadge {
+    &::before,&::after {content:none!important}
+    & ._comp_badge__content {padding:0!important;margin:0!important}
   }
   /* Prepend wrappers supply their own inset. Bare grid items need it here. */
   & > ._comp_status_prepend__badge,

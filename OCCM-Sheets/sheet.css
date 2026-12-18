@@ -317,3 +317,28 @@ html.occ-sheet #mastodon {
     display:none
   }
 }
+
+/* Direct replies keep the native profile and recipient links distinct. */
+html.occ-sheet #mastodon main article[data-occ-row] > header {
+  & ._comp_status_header__handle:has(> [data-occ-author]) {display:contents!important}
+  & [data-occ-author] {
+    display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    font-size:0!important;line-height:0!important;color:var(--occ-ink)!important;
+    &::before {content:attr(data-occ-author);font:var(--occ-type)}
+  }
+  & [data-occ-to] {display:none!important}
+  @media(min-width:901px) {
+    & [data-occ-author] {
+      grid-area:1/2/7/3;padding:var(--occ-cell-pad)!important;border-right:var(--occ-line)
+    }
+    &:has(> .occ-fold[data-kind=avatars]) [data-occ-author] {padding-bottom:25px!important}
+    & [data-occ-to] {
+      display:block!important;grid-area:3/3;min-width:0;justify-self:start;
+      font:var(--occ-type)!important;color:var(--occ-secondary)!important;
+      border:0;padding:3px var(--occ-cell-x)!important;white-space:normal;overflow-wrap:anywhere;
+      &::before {content:"→ "}
+      &::after {content:attr(data-occ-to)}
+    }
+    &:has([data-occ-to]) ~ ._comp_status__mainWrapper[data-occ-recipient-label]::before {content:none!important}
+  }
+}
