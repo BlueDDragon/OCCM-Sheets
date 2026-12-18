@@ -752,6 +752,42 @@ const path = require('node:path');
     await p.waitForSelector('#occ-publish:disabled');
     await submit.evaluate(b=>{b.disabled=false;b.textContent='수정'});
     assert(await publish.isDisabled());
+    await submit.evaluate(b=>b.textContent='보내기');
+    assert(await publish.isDisabled());
+    await native.evaluate(e=>{
+      e.form.style.backgroundImage='linear-gradient(red, blue)';
+      e.form.insertAdjacentHTML('afterbegin','<header class="_feat_compose__header"><h2>새 개인 답글</h2><button type="button"><svg></svg></button></header>');
+      e.form.querySelector('._feat_compose__toolbar').insertAdjacentHTML('afterbegin','<div class="notice">멘션한 모든 사람에게 보입니다. 암호화되지 않습니다.</div>');
+      e.parentElement.insertAdjacentHTML('afterbegin',
+        '<figure class="_feat_compose__reply"><figcaption class="_feat_compose__replyAccount"><a>@'+
+        'account'.repeat(16)+'</a></figcaption><a class="_feat_compose__replyText"><blockquote><p>'+
+        'longmention'.repeat(14)+'</p></blockquote></a></figure>');
+    });
+    await p.waitForSelector('#occ-publish:enabled');
+    assert.equal(await publish.innerText(),'[보내기]');
+    assert(await native.evaluate(e=>{
+      const f=e.form, reply=f.querySelector('figure');
+      return getComputedStyle(f).backgroundImage==='none' && getComputedStyle(reply,'::before').content==='none' &&
+        getComputedStyle(f.querySelector('header button'),'::before').content==='"[닫기]"' &&
+        [...f.querySelectorAll('header,.notice,figure,figcaption,blockquote')].every(n=>
+          n.scrollWidth<=n.clientWidth+1 && getComputedStyle(n).fontSize===getComputedStyle(e).fontSize);
+    }));
+    await submit.evaluate(b=>b.textContent='게시');
+    assert.equal(await publish.innerText(),'[보내기]');
+    await submit.evaluate(b=>{b.textContent='보내기';b.form.setAttribute('aria-busy','true')});
+    await p.waitForSelector('#occ-publish:disabled');
+    await submit.evaluate(b=>b.form.removeAttribute('aria-busy'));
+    await quick.fill('@test 답글');
+    await publish.evaluate(b=>{b.click();b.click()});
+    assert.equal(await native.inputValue(),'@test 답글');
+    assert.equal(await native.evaluate(e=>e.form.dataset.submitted),'1');
+    await native.evaluate(e=>{
+      e.form.style.backgroundImage='';
+      delete e.form.dataset.submitted;
+      e.form.querySelectorAll('header,.notice,figure').forEach(n=>n.remove());
+    });
+    assert.equal(await publish.innerText(),'[게시]');
+    console.log('Sidebar reply layout, native send, busy state and return to post passed');
     await submit.evaluate(b=>b.textContent='게시');
     await p.waitForSelector('#occ-publish:enabled');
     await p.click('#occ-links [data-key=side]');

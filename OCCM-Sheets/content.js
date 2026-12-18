@@ -292,7 +292,7 @@
   get('formula').append(publish,compose);
   const trigger = 'button._feat_navigation_panel__newPostButton,button._feat_navigation_panel_header__newPostButton,._feat_compose_trigger__buttonWrapper:not([inert]) button';
   const editor = ':is(._feat_compose_trigger__composeForm,.compose-form,._feat_compose_trigger__composer) :is(textarea:not([name=spoiler_text]),[contenteditable=true])';
-  // Only the OCCM sidebar post composer can back this field. Never bind a reply or DM.
+  // Bind only the sidebar post/reply editor, never a DM conversation.
   const sidebarEditor='._comp_columns_area__birdUiSidebar ._compose_components_bird_ui_composer__sidebar > form > ._feat_compose__textareaWrapper > textarea._feat_compose__textarea';
   const draft=get('draft'), draftCount=get('count');
   const preview=get('preview'), closePreview=get('preview-close');
@@ -313,18 +313,25 @@
   let bound, composing=false;
   const setter=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set;
   // Only forward a click to the live post form. Never submit a search, edit or DM form.
+  function isReply() {
+    return !!bound?.form?.querySelector(':scope > ._feat_compose__textareaWrapper > ._feat_compose__reply:not([hidden])');
+  }
   function postButton() {
     if (!state.enabled || !bound?.isConnected || !bound.matches(sidebarEditor) ||
         bound.disabled || bound.readOnly || bound.closest('[inert]')) return;
     const button=bound.form?.querySelector('button[type="submit"]');
     if (!button || button.form!==bound.form || button.matches(':disabled,[aria-disabled=true]') ||
-        button.closest('[inert],[hidden],[aria-busy=true]') ||
-        !/^(게시|게시하기|Post|Publish)$/i.test(button.textContent.trim())) return;
-    return button;
+        button.closest('[inert],[hidden],[aria-busy=true]')) return;
+    const label=button.textContent.trim();
+    if (/^(게시|게시하기|Post|Publish)$/i.test(label) ||
+        (isReply() && /^(보내기|Send|Reply|답글)$/i.test(label))) return button;
   }
   let posting=false;
   function syncDraft() {
     if (!bound || draft.hidden) return;
+    const reply=isReply();
+    publish.textContent=reply?'[보내기]':'[게시]';
+    publish.title=reply?'현재 공개 범위와 첨부 설정으로 답글 보내기':'현재 공개 범위와 첨부 설정으로 바로 게시';
     // Prefer OCCM's own weighted count for links, mentions and content warnings.
     const native=bound.form.querySelector('._feat_compose__counter')?.textContent;
     const parts=native?.match(/([\d,]+)\s*\/\s*([\d,]+)/);
@@ -391,7 +398,6 @@
     publish.hidden=draft.hidden=draftCount.hidden=!field || !preview.hidden;
     publish.disabled=true;
     draftCount.textContent='';
-    publish.title='현재 공개 범위와 첨부 설정으로 바로 게시';
     if (field) {
       labelComposeTools(field.form);
       watchDraft.observe(field.form,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['disabled','readonly','inert','aria-disabled','aria-busy','hidden','aria-label']});

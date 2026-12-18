@@ -112,6 +112,53 @@ html.occ-sheet #mastodon ._comp_columns_area__birdUiSidebar {
   & ._compose_components_bird_ui_composer__sidebar {
     display:block;min-width:0;background:transparent;box-shadow:none;padding:0;margin:0;border:0;border-radius:0;
     & > form {gap:0;padding:0;margin:0;min-width:0;background:none;border-radius:0}
+    & > form:has(> ._feat_compose__textareaWrapper > ._feat_compose__reply:not([hidden])) {
+      background:var(--occ-surface)!important;
+      &::before,&::after {background-image:none!important}
+      & > ._feat_compose__header {
+        display:flex;align-items:stretch;gap:0;margin:0;padding:0;background:none;border-bottom:var(--occ-line);
+        & > h2,& > button {
+          display:flex;align-items:center;min-width:0;min-height:var(--occ-row-min);box-sizing:border-box;
+          padding:var(--occ-cell-pad);margin:0;font:var(--panel-font);color:var(--occ-ink);background:none;
+        }
+        & > h2 {flex:1;overflow-wrap:anywhere}
+        & > button {
+          width:auto;height:auto;aspect-ratio:auto;gap:0;border:0;border-left:var(--occ-line);
+          border-radius:0;color:var(--panel-link);box-shadow:none;
+          & > svg {display:none}
+          &::before {content:"[닫기]";position:static;background:none}
+          &:hover {background:var(--occ-highlight)}
+        }
+      }
+      & > ._feat_compose__toolbar {
+        border-bottom:var(--occ-line);background:none;
+        & button {border-bottom:0}
+        & > :not(button):not(:has(button)) {
+          flex:1 1 150px;min-width:0;box-sizing:border-box;margin:0;padding:var(--occ-cell-pad);
+          font:var(--panel-font);color:var(--occ-ink);white-space:normal;overflow-wrap:anywhere
+        }
+      }
+      & ._feat_compose__reply:not([hidden]) {
+        display:block;box-sizing:border-box;width:100%;min-width:0;margin:0;padding:0;
+        background:none;border:0;border-radius:0;font:var(--panel-font);color:var(--occ-ink);
+        &::before,&::after {content:none}
+        & > :is(._feat_compose__replyAccount,._feat_compose__replyText) {
+          box-sizing:border-box;width:100%;min-width:0;margin:0;padding:var(--occ-cell-pad);
+          border:0;border-bottom:var(--occ-line);font:inherit;color:inherit;overflow-wrap:anywhere;white-space:normal
+        }
+        & > ._feat_compose__replyAccount {
+          display:flex;align-items:center;flex-wrap:wrap;gap:2px 4px;
+          & > * {min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;font:inherit}
+        }
+        & > ._feat_compose__replyText {
+          display:block;max-height:10em;overflow:auto;
+          & :is(blockquote,p) {
+            display:block;margin:0;padding:0;border:0;font:inherit;white-space:normal;overflow-wrap:anywhere;
+            max-height:none;overflow:visible
+          }
+        }
+      }
+    }
     & :is(._feat_compose__toolbar,._feat_compose__footer,._feat_compose__flexGrowWrap) {
       display:flex;align-items:stretch;flex-wrap:wrap;gap:0;min-width:0;padding:0;margin:0
     }
